@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book an appointment</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root {
+    --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f4f2ed; --card: #ffffff;
+    --accent: #1f2937; --gold: #b8893b; --danger: #b42318;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px 130px; }
+  h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(17,24,39,.06); }
+  .card h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  .n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  .hidden { display: none !important; }
+
+  .opt { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; font: inherit; color: inherit; cursor: pointer; }
+  .opt:last-child { margin-bottom: 0; }
+  .opt .t { font-weight: 600; }
+  .opt .d { color: var(--muted); font-size: 13px; }
+  .opt .p { font-weight: 700; white-space: nowrap; }
+  .opt.sel { border-color: var(--accent); background: #f9fafb; box-shadow: inset 0 0 0 1px var(--accent); }
+
+  .calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .calhead b { font-size: 15px; }
+  .nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; color: var(--ink); }
+  .nav:disabled { opacity: .3; cursor: default; }
+  .dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .dow span { font-size: 11px; color: var(--muted); padding: 4px 0; }
+  .day { aspect-ratio: 1; border: 0; border-radius: 12px; background: #f3f4f6; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .day.off { background: transparent; color: #c7cad1; font-weight: 400; cursor: default; }
+  .day.full { background: transparent; color: #b0b4bc; text-decoration: line-through; font-weight: 400; cursor: default; }
+  .day.today { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .day.sel { background: var(--accent); color: #fff; }
+  .legend { color: var(--muted); font-size: 12px; margin-top: 10px; }
+
+  .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .note { color: var(--muted); margin: 4px 0 0; }
+
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 13px; font: inherit; margin-bottom: 12px; background: #fff; color: var(--ink); }
+  input:focus { outline: none; border-color: var(--accent); }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar .in { max-width: 480px; margin: 0 auto; }
+  .sum { font-size: 13px; color: var(--muted); margin-bottom: 8px; min-height: 18px; }
+  .sum b { color: var(--ink); }
+  .btn { width: 100%; border: 0; border-radius: 14px; padding: 15px; font: inherit; font-weight: 700; font-size: 16px; background: var(--accent); color: #fff; cursor: pointer; }
+  .btn:disabled { background: #cfd3da; cursor: default; }
+  .btn.ghost { background: #f3f4f6; color: var(--ink); margin-top: 8px; }
+
+  .err { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .done { text-align: center; }
+  .done .tick { width: 56px; height: 56px; border-radius: 50%; background: #ecfdf3; color: #067647; font-size: 30px; display: flex; align-items: center; justify-content: center; margin: 6px auto 10px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); text-align: left; }
+  .kv span:first-child { color: var(--muted); }
+  .kv span:last-child { font-weight: 600; text-align: right; }
+  .spin { color: var(--muted); padding: 10px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="main">
+    <h1 id="shop">Book an appointment</h1>
+    <p class="sub">Pick a service, a day and a time. It takes under a minute.</p>
+    <div id="err" class="err hidden"></div>
+
+    <section class="card">
+      <h2><span class="n">1</span>Choose a service</h2>
+      <div id="services"><div class="spin">Loading...</div></div>
+    </section>
+
+    <section class="card hidden" id="cardDate">
+      <h2><span class="n">2</span>Pick a date</h2>
+      <div class="calhead">
+        <button class="nav" id="prev" type="button" aria-label="Previous month">&#8249;</button>
+        <b id="calTitle"></b>
+        <button class="nav" id="next" type="button" aria-label="Next month">&#8250;</button>
+      </div>
+      <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="grid" id="calGrid"></div>
+      <div class="legend">Crossed-out days are fully booked.</div>
+    </section>
+
+    <section class="card hidden" id="cardTime">
+      <h2><span class="n">3</span>Pick a time</h2>
+      <div id="times"></div>
+    </section>
+
+    <section class="card hidden" id="cardInfo">
+      <h2><span class="n">4</span>Your details</h2>
+      <label for="name">Name</label>
+      <input id="name" autocomplete="name" maxlength="60" placeholder="Your name">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="e.g. 0812345678">
+    </section>
+  </div>
+
+  <div id="done" class="card done hidden">
+    <div class="tick">&#10003;</div>
+    <h1>You're booked!</h1>
+    <p class="sub">A confirmation was sent to your LINE chat. We'll send you reminders there too.</p>
+    <div id="doneRows"></div>
+    <button class="btn ghost" id="closeBtn" type="button">Close</button>
+  </div>
+</div>
+
+<div class="bar" id="bar">
+  <div class="in">
+    <div class="sum" id="sum"></div>
+    <button class="btn" id="go" type="button" disabled>Confirm booking</button>
+  </div>
+</div>
+
+<script>
+var API_URL = "PASTE_YOUR_EXEC_URL_HERE";
+var LIFF_ID = "PASTE_YOUR_LIFF_ID_HERE";
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { svc: null, days: {}, months: [], ym: null, date: null, time: null, busy: false };
+  var PHONE_RE = /^\+?[0-9][0-9\s\-]{7,14}$/;
+
+  function api(action, data) {
+    var body = JSON.stringify(Object.assign({ action: action }, data || {}));
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then(function (r) { return r.json(); });
+  }
+  function showErr(msg) {
+    var e = $('err'); e.textContent = msg; e.classList.remove('hidden');
+    e.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function clearErr() { $('err').classList.add('hidden'); }
+  function fmtDate(ds) {
+    return new Date(ds + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  /* ---- 1. services ---- */
+  function renderServices(list) {
+    var box = $('services'); box.innerHTML = '';
+    list.forEach(function (s) {
+      var b = el('button', 'opt'); b.type = 'button';
+      var left = el('div'); left.appendChild(el('div', 't', s.name)); left.appendChild(el('div', 'd', s.minutes + ' min'));
+      b.appendChild(left); b.appendChild(el('div', 'p', s.price + ' THB'));
+      b.onclick = function () { pickService(s, b); };
+      box.appendChild(b);
+    });
+  }
+  function pickService(s, btn) {
+    clearErr();
+    S.svc = s; S.date = null; S.time = null;
+    Array.prototype.forEach.call($('services').children, function (c) { c.classList.remove('sel'); });
+    btn.classList.add('sel');
+    $('cardTime').classList.add('hidden'); $('cardInfo').classList.add('hidden');
+    $('cardDate').classList.remove('hidden');
+    $('calGrid').innerHTML = '<div class="spin" style="grid-column:1/-1">Loading dates...</div>';
+    update();
+    loadDays(true);
+    $('cardDate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---- 2. calendar ---- */
+  function loadDays(resetMonth) {
+    return api('days', { service: S.svc.key }).then(function (r) {
+      if (!r.ok) { showErr(r.error); return; }
+      S.days = r.days;
+      var keys = Object.keys(S.days).sort();
+      S.months = keys.map(function (k) { return k.slice(0, 7); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      if (resetMonth || !S.ym || S.months.indexOf(S.ym) < 0) S.ym = S.months[0];
+      renderCal();
+    }).catch(function () { showErr('Could not load dates. Please check your connection.'); });
+  }
+  function renderCal() {
+    var p = S.ym.split('-'), y = +p[0], m = +p[1] - 1;
+    $('calTitle').textContent = new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    var first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+    var keys = Object.keys(S.days).sort(), today = keys[0];
+    var g = $('calGrid'); g.innerHTML = '';
+    for (var i = 0; i < first; i++) g.appendChild(document.createElement('span'));
+    for (var d = 1; d <= n; d++) {
+      var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      var b = el('button', 'day', String(d)); b.type = 'button';
+      var free = S.days[ds];
+      if (free === undefined) { b.disabled = true; b.classList.add('off'); }
+      else if (free === 0) { b.disabled = true; b.classList.add('full'); }
+      else { if (ds === S.date) b.classList.add('sel'); (function (x) { b.onclick = function () { pickDate(x); }; })(ds); }
+      if (ds === today) b.classList.add('today');
+      g.appendChild(b);
+    }
+    var idx = S.months.indexOf(S.ym);
+    $('prev').disabled = idx <= 0;
+    $('next').disabled = idx >= S.months.length - 1;
+  }
+  $('prev').onclick = function () { S.ym = S.months[S.months.indexOf(S.ym) - 1]; renderCal(); };
+  $('next').onclick = function () { S.ym = S.months[S.months.indexOf(S.ym) + 1]; renderCal(); };
+
+  /* ---- 3. times ---- */
+  function pickDate(ds) {
+    clearErr();
+    S.date = ds; S.time = null;
+    $('cardInfo').classList.add('hidden');
+    renderCal(); update();
+    loadSlots();
+    $('cardTime').classList.remove('hidden');
+    $('cardTime').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function loadSlots() {
+    var box = $('times'); box.innerHTML = '<div class="spin">Loading times...</div>';
+    return api('slots', { service: S.svc.key, date: S.date }).then(function (r) {
+      box.innerHTML = '';
+      if (!r.ok) { showErr(r.error); return; }
+      if (!r.slots.length) { box.appendChild(el('p', 'note', 'No times left on this day. Please pick another date.')); return; }
+      var grid = el('div', 'chips');
+      r.slots.forEach(function (t) {
+        var c = el('button', 'chip', t); c.type = 'button';
+        if (t === S.time) c.classList.add('sel');
+        c.onclick = function () { pickTime(t); };
+        grid.appendChild(c);
+      });
+      box.appendChild(grid);
+    }).catch(function () { box.innerHTML = ''; showErr('Could not load times. Please check your connection.'); });
+  }
+  function pickTime(t) {
+    clearErr();
+    S.time = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) { c.classList.toggle('sel', c.textContent === t); });
+    $('cardInfo').classList.remove('hidden');
+    update();
+    $('cardInfo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---- 4. details + submit ---- */
+  function valid() {
+    return S.svc && S.date && S.time && $('name').value.trim() && PHONE_RE.test($('phone').value.trim());
+  }
+  function update() {
+    var s = $('sum'); s.innerHTML = '';
+    if (S.svc) {
+      var parts = [S.svc.name];
+      if (S.date) parts.push(fmtDate(S.date));
+      if (S.time) parts.push(S.time);
+      var b = el('b', '', parts.join(' · '));
+      s.appendChild(b); s.appendChild(document.createTextNode('  ' + S.svc.price + ' THB'));
+    } else { s.textContent = 'Choose a service to begin.'; }
+    $('go').disabled = !valid() || S.busy;
+  }
+  $('name').addEventListener('input', update);
+  $('phone').addEventListener('input', update);
+
+  $('go').onclick = function () {
+    if (!valid() || S.busy) return;
+    clearErr();
+    S.busy = true; $('go').disabled = true; $('go').textContent = 'Booking...';
+    api('book', {
+      service: S.svc.key, date: S.date, time: S.time,
+      name: $('name').value.trim(), phone: $('phone').value.trim(),
+      accessToken: liff.getAccessToken()
+    }).then(function (r) {
+      if (r.ok) return showDone(r.booking);
+      showErr(r.error);
+      if (r.code === 'SLOT_TAKEN') { S.time = null; $('cardInfo').classList.add('hidden'); loadDays(false).then(function () { return loadSlots(); }); }
+    }).catch(function () {
+      showErr('Could not reach the server. Please try again.');
+    }).then(function () {
+      S.busy = false; $('go').textContent = 'Confirm booking'; update();
+    });
+  };
+
+  function showDone(b) {
+    $('main').classList.add('hidden'); $('bar').classList.add('hidden');
+    $('done').classList.remove('hidden');
+    var rows = $('doneRows'); rows.innerHTML = '';
+    [['Service', b.service], ['Date', fmtDate(b.date)], ['Time', b.start + ' - ' + b.end], ['Price', b.price + ' THB'], ['Booking ID', b.id]]
+      .forEach(function (kv) {
+        var r = el('div', 'kv'); r.appendChild(el('span', '', kv[0])); r.appendChild(el('span', '', kv[1])); rows.appendChild(r);
+      });
+    window.scrollTo(0, 0);
+  }
+  $('closeBtn').onclick = function () { if (window.liff && liff.isInClient()) liff.closeWindow(); else window.close(); };
+
+  /* ---- start ---- */
+  function start() {
+    if (!LIFF_ID) { showErr('This page is not configured yet (missing LIFF ID).'); return; }
+    liff.init({ liffId: LIFF_ID }).then(function () {
+      if (!liff.isLoggedIn()) { liff.login(); return; }
+      liff.getProfile().then(function (p) { if (!$('name').value) { $('name').value = p.displayName || ''; update(); } }).catch(function () {});
+      return api('config').then(function (c) {
+        if (!c.ok) { showErr(c.error); return; }
+        document.title = c.shop;
+        $('shop').textContent = c.shop;
+        renderServices(c.services);
+        update();
+      });
+    }).catch(function () { showErr('Could not start. Please reopen this page from the LINE chat.'); });
+  }
+  start();
+})();
+</script>
+</body>
+</html>
