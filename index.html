@@ -555,7 +555,6 @@
       <div id="lgGWrap" class="hidden"><div id="lgG"></div><div class="or" data-i="lgOr">or use an email code</div></div>
       <label for="lgEmail" data-i="bkEmail">Email</label>
       <input id="lgEmail" type="email" autocomplete="email" maxlength="100">
-      <input class="hp" id="lgWeb" name="cc_trap_7f3" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-hidden="true">
       <button class="btn wide" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
     </div>
     <div id="lgS2" class="hidden">
@@ -1088,7 +1087,7 @@ Object.assign(T.th, {
     var e = $("lgEmail").value.trim();
     if (!EMAIL_RE.test(e)) { lgErr(T[lang].invalidEmail || "Please enter a valid email address."); return; }
     lgErr(""); LG.busy = true; renderLogin();
-    api("login_start", { email: e, website: $("lgWeb").value }).then(function (r) {
+    api("login_start", { email: e }).then(function (r) {
       if (r.ok) { LG.email = e.toLowerCase(); LG.step = 2; $("lgCode").value = ""; startCool(); setTimeout(function () { $("lgCode").focus(); }, 30); }
       else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
