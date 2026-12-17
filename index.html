@@ -302,6 +302,8 @@
   .mclose { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; padding: 6px 10px; }
   .modal .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .linkbtn { background: none; border: 0; color: var(--gold-2); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 10px 0 0; display: block; }
+  #lgG { display: flex; justify-content: center; min-height: 44px; margin: 4px 0 2px; }
+  .or { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; margin: 14px 0 6px; }
   .linkbtn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
   .acctbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #3a3833; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; color: #cfcbc2; }
   .acctbar .linkbtn { padding: 0; display: inline; margin-left: 14px; }
@@ -487,7 +489,7 @@
               <label for="bkEmail"><span data-i="bkEmail">Email</span> <small data-i="bkOpt">(for confirmation and reminders)</small></label>
               <input id="bkEmail" type="email" autocomplete="email" maxlength="100">
             </div>
-            <input class="hp" id="bkWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input class="hp" id="bkWeb" name="cc_trap_7f3" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-hidden="true">
             <div class="notice" id="bkNotice"></div>
             <div class="sumline" id="bkSum"></div>
             <button class="btn wide" id="bkGo" type="button" disabled data-i="bkConfirm">CONFIRM BOOKING</button>
@@ -550,9 +552,10 @@
     <p class="mp" id="lgP"></p>
     <div id="lgErr" class="err hidden" role="alert"></div>
     <div id="lgS1">
+      <div id="lgGWrap" class="hidden"><div id="lgG"></div><div class="or" data-i="lgOr">or use an email code</div></div>
       <label for="lgEmail" data-i="bkEmail">Email</label>
       <input id="lgEmail" type="email" autocomplete="email" maxlength="100">
-      <input class="hp" id="lgWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" id="lgWeb" name="cc_trap_7f3" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-hidden="true">
       <button class="btn wide" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
     </div>
     <div id="lgS2" class="hidden">
@@ -659,7 +662,7 @@ Object.assign(T.en, {
   bkOpt: "(we email your confirmation and reminders)",
   bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
   backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
-  lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgOr: "or use an email code", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
   lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
   lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
   guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
@@ -684,7 +687,7 @@ Object.assign(T.th, {
   bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
   bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
   backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
-  lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
+  lgOr: "หรือรับรหัสทางอีเมล", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
   lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
   lgResend: "ส่งรหัสใหม่", lgResendIn: "ส่งรหัสใหม่ได้ใน {s} วินาที", lgSending: "กำลังส่ง...", lgChecking: "กำลังตรวจสอบ...",
   guestBar: "กำลังจองแบบแขก ล็อกอินเพื่อบันทึกข้อมูลและจัดการคิวของคุณ", loginBtn: "ล็อกอิน",
@@ -1076,7 +1079,7 @@ Object.assign(T.th, {
   function openLogin(after, email) {
     LG.after = after || null; LG.step = 1; LG.busy = false; lgErr("");
     $("lgCode").value = ""; if (email) $("lgEmail").value = email;
-    $("loginModal").classList.remove("hidden"); renderLogin();
+    $("loginModal").classList.remove("hidden"); renderLogin(); initGoogle();
     setTimeout(function () { $("lgEmail").focus(); }, 30);
   }
   function closeLogin() { $("loginModal").classList.add("hidden"); clearInterval(LG.timer); LG.cool = 0; }
@@ -1090,16 +1093,44 @@ Object.assign(T.th, {
       else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
+  function loginDone(r) {
+    AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
+    var cb = LG.after; LG.after = null; if (cb) cb();
+  }
+  /* Sign in with Google (only when the owner has set GOOGLE_CLIENT_ID) */
+  var GG = { tried: false, ready: false };
+  function drawGoogle() {
+    if (!GG.ready || !window.google) return;
+    $("lgGWrap").classList.remove("hidden"); $("lgG").innerHTML = "";
+    google.accounts.id.renderButton($("lgG"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", width: 280 });
+  }
+  function initGoogle() {
+    if (GG.tried) { drawGoogle(); return; }
+    GG.tried = true;
+    api("config").then(function (c) {
+      if (!c || !c.googleClientId) return;
+      var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
+      sc.onload = function () {
+        google.accounts.id.initialize({ client_id: c.googleClientId, callback: onGoogle, ux_mode: "popup" });
+        GG.ready = true; drawGoogle();
+      };
+      document.head.appendChild(sc);
+    }).catch(function () { });
+  }
+  function onGoogle(resp) {
+    if (LG.busy || !resp || !resp.credential) return;
+    lgErr(""); LG.busy = true; renderLogin();
+    api("login_google", { credential: resp.credential }).then(function (r) {
+      if (r.ok) loginDone(r); else lgErr(r.error);
+    }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
+  }
   function verifyCode() {
     if (LG.busy) return;
     var c = $("lgCode").value.replace(/\D/g, "");
     if (c.length !== 6) { lgErr(T[lang].lgCode); return; }
     lgErr(""); LG.busy = true; renderLogin();
     api("login_verify", { email: LG.email, code: c }).then(function (r) {
-      if (r.ok) {
-        AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
-        var cb = LG.after; LG.after = null; if (cb) cb();
-      } else lgErr(r.error);
+      if (r.ok) loginDone(r); else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
   $("acctBtn").onclick = function () { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); if (AUTH.user) location.hash = "#/account"; else openLogin(function () { }); };
