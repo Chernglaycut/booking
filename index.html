@@ -2,312 +2,1421 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Book an appointment</title>
-<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chernglay Cut Barbershop</title>
+<meta name="description" content="Barbershop with online booking. Haircuts, beard trims and hot towel service.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&family=Michroma&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f4f2ed; --card: #ffffff;
-    --accent: #1f2937; --gold: #b8893b; --danger: #b42318;
+    --bg: #0b0b0c; --panel: #141416; --line: #26262a;
+    --ink: #ece9e2; --muted: #9b978d;
+    --gold: #c9a24a; --gold-2: #e6c778; --gold-3: #a47f2f;
+    --nav-h: 72px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px 130px; }
-  h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.3px; }
-  .sub { color: var(--muted); margin: 0 0 18px; }
-  .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 18px rgba(17,24,39,.06); }
-  .card h2 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
-  .n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Jost", "Noto Sans Thai", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", "Noto Sans Thai", serif; margin: 0; }
+  .gold { background: linear-gradient(180deg, var(--gold-2), var(--gold) 55%, var(--gold-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* nav */
+  header { position: fixed; inset: 0 0 auto 0; height: var(--nav-h); z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  header.solid { background: rgba(11,11,12,.92); backdrop-filter: blur(10px); border-color: var(--line); }
+  header .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: block; line-height: 0; }
+  .brand img { height: 46px; width: auto; display: block; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .herologo { display: block; width: min(600px, 80vw); height: auto; margin: 0 auto 34px; }
+  nav { display: flex; align-items: center; gap: 26px; }
+  nav a.l { font-size: 14px; color: #cfcbc2; letter-spacing: .04em; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav a.l:hover, nav a.l.on { color: var(--gold-2); border-color: var(--gold); }
+  .lang { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 3px; font-weight: 600; letter-spacing: .08em; font-size: 14px; color: #17130a; background: linear-gradient(180deg, var(--gold-2), var(--gold) 60%, var(--gold-3)); border: 0; cursor: pointer; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: none; color: var(--gold-2); border: 1px solid var(--gold-3); }
+  .burger { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; padding: 0; }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--ink); margin: 5px auto; transition: .25s; }
+
+  /* hero */
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; padding: calc(var(--nav-h) + 20px) 20px 70px;
+    background: radial-gradient(ellipse at 50% 35%, #1d1a12 0%, #0b0b0c 70%); background-size: cover; background-position: center; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,12,.55), rgba(11,11,12,.8)); }
+  .hero.has-img::before { background: linear-gradient(180deg, rgba(11,11,12,.6), rgba(11,11,12,.88)); }
+  .hero > div:first-child { position: relative; max-width: 760px; }
+  .eyebrow { letter-spacing: .5em; font-size: 12px; color: var(--muted); text-transform: uppercase; }
+  .hero h1 { font-size: clamp(44px, 9vw, 96px); line-height: 1.02; font-weight: 800; margin: 16px 0 18px; }
+  .hero p { color: #c9c5bb; font-size: clamp(16px, 2.4vw, 20px); margin: 0 auto 32px; max-width: 560px; }
+  .hero .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .scroll { position: absolute; bottom: 22px; left: 50%; width: 22px; height: 36px; margin-left: -11px; border: 1.5px solid var(--gold-3); border-radius: 12px; }
+  .scroll::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; background: var(--gold); border-radius: 2px; animation: dot 1.6s infinite; }
+  @keyframes dot { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(12px); } }
+
+  /* sections */
+  section { padding: 90px 0; }
+  section.alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .title { text-align: center; margin-bottom: 44px; }
+  .title h2 { font-size: clamp(30px, 5vw, 44px); }
+  .title .bar { width: 56px; height: 2px; background: var(--gold); margin: 16px auto 0; }
+  .lead { max-width: 680px; margin: 0 auto; text-align: center; color: #cfcbc2; font-size: 18px; }
+  .stats { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; margin-top: 40px; }
+  .stats div { text-align: center; }
+  .stats b { display: block; font: 400 34px "Cormorant Garamond", serif; color: var(--gold-2); }
+  .stats span { color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 26px 24px; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--gold-3); transform: translateY(-2px); }
+  .card h3 { font-size: 20px; margin-bottom: 6px; }
+  .card .meta { color: var(--muted); font-size: 14px; }
+  .card .price { margin-top: 14px; font: 400 28px "Cormorant Garamond", serif; color: var(--gold-2); }
+  .card .price small { font: 400 13px "Jost", sans-serif; color: var(--muted); margin-left: 4px; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
+  .svcbox { max-width: 680px; margin: 0 auto; }
+  .svclabel { color: var(--gold); font-size: 12px; letter-spacing: .3em; margin-bottom: 14px; }
+  .svc { width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; margin-bottom: 10px; font: inherit; cursor: pointer; transition: border-color .2s, background .2s; }
+  .svc:hover { border-color: var(--gold-3); }
+  .svc .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #5a574f; display: flex; align-items: center; justify-content: center; }
+  .svc .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-2); transform: scale(0); transition: transform .15s; }
+  .svc .nm { flex: 1; font-size: 17px; }
+  .svc .nm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .svc .pr { text-align: right; font: 400 22px "Cormorant Garamond", serif; color: var(--gold-2); white-space: nowrap; }
+  .svc .pr small { display: block; font: 400 13px "Jost", "Noto Sans Thai", sans-serif; color: var(--muted); margin-top: 2px; }
+  .svc.on { border-color: var(--gold); background: #1a160c; }
+  .svc.on .dot { border-color: var(--gold-2); }
+  .svc.on .dot::after { transform: scale(1); }
+  .svcsum { color: var(--muted); font-size: 14px; margin: 18px 0 16px; text-align: center; }
+  .svcsum b { color: var(--ink); font-weight: 600; }
+  .btn.wide { display: block; text-align: center; padding: 16px 26px; }
+
+  .loc { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
+  section.alt .box { background: var(--bg); }
+  .box h3 { font-size: 22px; margin-bottom: 14px; }
+  .box p { margin: 0 0 12px; color: #cfcbc2; }
+  .box .k { color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+  .mapbox { border: 1px solid var(--line); border-radius: 6px; min-height: 280px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); color: var(--muted); }
+  .mapbox iframe { width: 100%; height: 100%; min-height: 320px; border: 0; filter: grayscale(.4) invert(.92) contrast(.9); }
+
+  .rev { text-align: center; max-width: 560px; margin: 0 auto; color: #cfcbc2; }
+  .rev .stars { color: var(--gold-2); letter-spacing: 6px; font-size: 22px; margin-bottom: 10px; }
+  .quote p { font-size: 17px; margin: 0 0 8px; }
+  .quote span { color: var(--muted); font-size: 14px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; }
+  summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold-2); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0; padding: 0 22px 20px; color: #cfcbc2; }
+  .faq { max-width: 760px; margin: 0 auto; }
+
+  .book { text-align: center; }
+  .book h2 { font-size: clamp(32px, 6vw, 54px); margin-bottom: 14px; }
+  .book p { color: #cfcbc2; max-width: 520px; margin: 0 auto 28px; }
+  .book .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0; text-align: center; color: var(--muted); font-size: 13px; }
+  footer .soc { display: flex; justify-content: center; gap: 20px; margin-bottom: 12px; }
+  footer .soc a:hover { color: var(--gold-2); }
   .hidden { display: none !important; }
 
-  .opt { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; margin-bottom: 8px; font: inherit; color: inherit; cursor: pointer; }
-  .opt:last-child { margin-bottom: 0; }
-  .opt .t { font-weight: 600; }
-  .opt .d { color: var(--muted); font-size: 13px; }
-  .opt .p { font-weight: 700; white-space: nowrap; }
-  .opt.sel { border-color: var(--accent); background: #f9fafb; box-shadow: inset 0 0 0 1px var(--accent); }
 
-  .calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .calhead b { font-size: 15px; }
-  .nav { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 18px; cursor: pointer; color: var(--ink); }
-  .nav:disabled { opacity: .3; cursor: default; }
+  /* booking page */
+  .bookpage { padding-top: calc(var(--nav-h) + 36px); min-height: 100vh; }
+  .back { display: inline-block; color: var(--gold-2); font-size: 14px; letter-spacing: .06em; margin-bottom: 22px; }
+  .back:hover { text-decoration: underline; }
+  /* booking */
+  .bk { max-width: 560px; margin: 0 auto; }
+  .bkc { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 22px; margin-bottom: 14px; }
+  .bkc h3 { font-size: 18px; margin: 0 0 16px; display: flex; align-items: center; gap: 12px; }
+  .bkc .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #17130a; font: 600 13px "Jost", sans-serif; display: inline-flex; align-items: center; justify-content: center; }
+  .bk label { display: block; color: var(--muted); font-size: 13px; margin: 0 0 5px; }
+  .bk label small { font-size: 12px; opacity: .8; }
+  .bk select, .bk input { width: 100%; background: #0f0f10; color: var(--ink); border: 1px solid #34343a; border-radius: 4px; padding: 13px 14px; font: inherit; margin-bottom: 14px; color-scheme: dark; }
+  .bk select:focus, .bk input:focus { outline: none; border-color: var(--gold); }
+  .bk .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .calhead b { font-weight: 600; }
+  .navb { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #34343a; background: none; color: var(--ink); font-size: 18px; cursor: pointer; }
+  .navb:disabled { opacity: .3; cursor: default; }
   .dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
   .dow span { font-size: 11px; color: var(--muted); padding: 4px 0; }
-  .day { aspect-ratio: 1; border: 0; border-radius: 12px; background: #f3f4f6; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
-  .day.off { background: transparent; color: #c7cad1; font-weight: 400; cursor: default; }
-  .day.full { background: transparent; color: #b0b4bc; text-decoration: line-through; font-weight: 400; cursor: default; }
-  .day.today { box-shadow: inset 0 0 0 1.5px var(--gold); }
-  .day.sel { background: var(--accent); color: #fff; }
+  .day { aspect-ratio: 1; border: 0; border-radius: 8px; background: #1b1b1e; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .day:hover:not(:disabled) { background: #26262a; }
+  .day.off { background: transparent; color: #4a4a50; font-weight: 400; cursor: default; }
+  .day.full { background: transparent; color: #6a6a70; text-decoration: line-through; font-weight: 400; cursor: default; }
+  .day.today { box-shadow: inset 0 0 0 1.5px var(--gold-3); }
+  .day.sel { background: var(--gold); color: #17130a; }
   .legend { color: var(--muted); font-size: 12px; margin-top: 10px; }
-
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .chip { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
-  .chip.sel { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .note { color: var(--muted); margin: 4px 0 0; }
-
-  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 4px; }
-  input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 13px; font: inherit; margin-bottom: 12px; background: #fff; color: var(--ink); }
-  input:focus { outline: none; border-color: var(--accent); }
-
-  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-top: 1px solid var(--line); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
-  .bar .in { max-width: 480px; margin: 0 auto; }
-  .sum { font-size: 13px; color: var(--muted); margin-bottom: 8px; min-height: 18px; }
-  .sum b { color: var(--ink); }
-  .btn { width: 100%; border: 0; border-radius: 14px; padding: 15px; font: inherit; font-weight: 700; font-size: 16px; background: var(--accent); color: #fff; cursor: pointer; }
-  .btn:disabled { background: #cfd3da; cursor: default; }
-  .btn.ghost { background: #f3f4f6; color: var(--ink); margin-top: 8px; }
-
-  .err { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+  .chip { border: 1px solid #34343a; background: none; border-radius: 6px; padding: 12px 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+  .chip:hover { border-color: var(--gold-3); }
+  .chip.sel { background: var(--gold); border-color: var(--gold); color: #17130a; }
+  .spin { color: var(--muted); padding: 8px 0; grid-column: 1 / -1; }
+  .notice { background: #1a160c; border: 1px solid var(--gold-3); border-radius: 4px; padding: 12px 14px; font-size: 14px; color: #e6dcc0; margin: 2px 0 16px; }
+  .sumline { color: var(--muted); font-size: 14px; text-align: center; margin-bottom: 14px; }
+  .sumline b { color: var(--ink); font-weight: 600; }
+  .err { background: #2a1210; border: 1px solid #7a2a22; color: #ffb4a8; border-radius: 4px; padding: 10px 14px; margin-bottom: 14px; }
+  .btn:disabled { background: #3a3a3e; color: #85858b; cursor: default; filter: none; }
   .done { text-align: center; }
-  .done .tick { width: 56px; height: 56px; border-radius: 50%; background: #ecfdf3; color: #067647; font-size: 30px; display: flex; align-items: center; justify-content: center; margin: 6px auto 10px; }
-  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); text-align: left; }
+  .done .tick { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--gold); color: var(--gold-2); font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 4px auto 12px; }
+  .done h3 { justify-content: center; font-size: 26px; margin-bottom: 6px; }
+  .done .code { font: 400 32px "Cormorant Garamond", serif; letter-spacing: .12em; color: var(--gold-2); margin: 6px 0 2px; }
+  .done .hint { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); text-align: left; font-size: 15px; }
   .kv span:first-child { color: var(--muted); }
   .kv span:last-child { font-weight: 600; text-align: right; }
-  .spin { color: var(--muted); padding: 10px 0; }
+  .done .msg { margin: 14px 0 0; font-size: 14px; color: #cfcbc2; }
+  .done .row { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .cancelbox summary { padding: 16px 20px; }
+  .cancelbox .cb { padding: 0 20px 20px; }
+  .cancelbox .cb p { padding: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .cmsg { margin-top: 12px; font-size: 14px; }
+  .cmsg.good { color: #9fd7a8; }
+  .cmsg.bad { color: #ffb4a8; }
+
+  @media (max-width: 860px) {
+    .burger { display: block; }
+    nav { position: fixed; top: var(--nav-h); left: 0; right: 0; background: #0b0b0c; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--line); transform: translateY(-130%); transition: transform .3s; }
+    nav.open { transform: none; }
+    nav a.l { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    nav .lang, nav .btn { margin-top: 14px; text-align: center; }
+    .loc { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+  }
+
+  /* ===== STREET override ===== */
+  :root { --bg:#0a0a0a; --panel:#111; --line:#2b2b2b; --ink:#f4f4ef; --muted:#a3a39b; --gold:#c8ff2e; --gold-2:#d8ff63; --gold-3:#9ccc00; --acc:#c8ff2e; }
+  body { font-synthesis: none; }
+  h1,h2,h3 { text-transform: uppercase; letter-spacing: -.01em; font-weight: 400; }
+  :lang(th), [lang="th"] h1, [lang="th"] h2 { }
+  header.solid { background: rgba(10,10,10,.96); border-bottom: 2px solid var(--acc); }
+  nav a.l { text-transform: uppercase; font-weight: 700; letter-spacing: .08em; color: #fff; }
+  nav a.l:hover, nav a.l.on { color: var(--acc); border-color: var(--acc); }
+  .lang { border: 2px solid #fff; border-radius: 0; font-weight: 700; }
+  .btn { border-radius: 0; background: var(--acc); color: #000; border: 2px solid #000; font-family: "Cormorant Garamond","Noto Sans Thai",sans-serif; font-weight: 400; letter-spacing: .06em; box-shadow: 4px 4px 0 #fff; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { filter: none; transform: translate(2px,2px); box-shadow: 2px 2px 0 #fff; }
+  .btn:active { transform: translate(4px,4px); box-shadow: 0 0 0 #fff; }
+  .btn.ghost { background: transparent; color: #fff; border: 2px solid #fff; box-shadow: 4px 4px 0 var(--acc); }
+  .gold { background: none; color: var(--acc); -webkit-background-clip: border-box; background-clip: border-box; }
+  .hero { background: repeating-linear-gradient(-45deg, #0a0a0a 0 22px, #0e0e0e 22px 44px); }
+  .hero::before { background: linear-gradient(180deg, rgba(10,10,10,.35), rgba(10,10,10,.75)); }
+  .hero.has-img::before { background: linear-gradient(180deg, rgba(10,10,10,.6), rgba(10,10,10,.9)); }
+  .hero p { color: #e6e6df; }
+  .scroll { border-color: #fff; border-radius: 0; }
+  .scroll::after { background: var(--acc); border-radius: 0; }
+  .sticker { position: absolute; top: calc(var(--nav-h) + 22px); left: max(18px, 4vw); z-index: 2; background: var(--acc); color: #000; padding: 10px 14px; border: 2px solid #000; box-shadow: 4px 4px 0 #fff; transform: rotate(-6deg); font: 400 13px/1.2 "Cormorant Garamond","Noto Sans Thai",sans-serif; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+  .sticker small { display: block; font: 700 12px "Jost",sans-serif; letter-spacing: .1em; margin-top: 3px; }
+  .marquee { background: var(--acc); color: #000; overflow: hidden; white-space: nowrap; border-top: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(-1deg); margin: -10px -10px 0; position: relative; z-index: 3; }
+  .marquee div { display: inline-block; padding: 12px 0; font: 400 18px "Cormorant Garamond",sans-serif; letter-spacing: .08em; animation: mq 28s linear infinite; }
+  .marquee span { padding: 0 22px; }
+  @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } html { scroll-behavior: auto; } }
+  section { padding: 90px 0; }
+  section.alt { background: #111; border-top: 2px solid #2b2b2b; border-bottom: 2px solid #2b2b2b; }
+  .title { text-align: left; }
+  .title h2 { font-size: clamp(38px, 8vw, 72px); line-height: .98; color: #fff; }
+  .title .bar { width: 96px; height: 8px; background: var(--acc); margin: 16px 0 0; }
+  .lead { text-align: left; margin-left: 0; color: #e0e0d8; }
+  .stats { justify-content: flex-start; }
+  .stats div { text-align: left; }
+  .stats b { color: var(--acc); }
+  .card, .svc, .faq details, .field, .bkc, .notice, .cancelbox, details { border-radius: 0; }
+  .card { border: 2px solid #2b2b2b; background: #111; }
+  .card .price, .svc .pr { color: var(--acc); }
+  .svc { border: 2px solid #2b2b2b; background: #111; transition: transform .12s, box-shadow .12s, border-color .12s; }
+  .svc:hover { border-color: #fff; }
+  .svc.on { border-color: var(--acc); box-shadow: 6px 6px 0 var(--acc); transform: translate(-3px,-3px); }
+  .svc .dot, .svc i, .svc .radio { border-radius: 0; }
+  input, select, textarea { border-radius: 0 !important; border: 2px solid #2b2b2b !important; }
+  input:focus, select:focus, textarea:focus { border-color: var(--acc) !important; outline: none; }
+  .back, .bkback { color: var(--acc); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .done .code { color: var(--acc); }
+  footer { border-top: 2px solid var(--acc); }
+  #book .svcbox { margin-left: 0; margin-right: auto; }
+  .stickybook { display: none; }
+  @media (max-width: 860px) {
+    section { padding: 64px 0; }
+    .sticker { top: calc(var(--nav-h) + 12px); }
+    .stickybook { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; text-align: center; padding: 14px; transform: translateY(150%); transition: transform .25s; }
+    body.scrolled:not(.on-book) .stickybook { transform: none; }
+    body.scrolled:not(.on-book) { padding-bottom: 76px; }
+  }
+
+  /* ===== LUXE override ===== */
+  body, h1, h2, h3, .stats b, .price, .pr, .code { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+  :root { --bg:#0c0c0b; --panel:#121211; --line:#2a2926; --ink:#efeae0; --muted:#a29d92; --gold:#e7e1d3; --gold-2:#f3eee2; --gold-3:#b9b2a2; --acc:#e7e1d3; }
+  body { font-family:"Jost","Noto Sans Thai",system-ui,sans-serif; font-weight:300; }
+  h1,h2,h3 { font-weight:600; letter-spacing:.02em; }
+  .title h2 { font-size:clamp(34px,6vw,56px); line-height:1.05; letter-spacing:.06em; }
+  .title .bar { height:1px; width:72px; background:var(--acc); }
+  nav a.l { font-weight:400; letter-spacing:.16em; font-size:12px; color:#d8d3c7; }
+  nav a.l:hover, nav a.l.on { color:#fff; border-color:var(--acc); }
+  header.solid { border-bottom:1px solid var(--line); background:rgba(12,12,11,.94); }
+  .lang { border:1px solid #4a4741; font-weight:400; letter-spacing:.08em; }
+  .btn { font-family:"Jost","Noto Sans Thai",sans-serif; font-weight:500; letter-spacing:.22em; font-size:12px; text-transform:uppercase; background:var(--acc); color:#0c0c0b; border:1px solid var(--acc); box-shadow:none; padding:14px 30px; transition:background .2s,color .2s; }
+  .btn:hover, .btn:active { transform:none; box-shadow:none; background:transparent; color:var(--acc); }
+  .btn.ghost { background:transparent; color:var(--acc); border:1px solid #6b665c; box-shadow:none; }
+  .hero { background:radial-gradient(ellipse at 50% 38%, #171614 0%, #0c0c0b 72%); }
+  .hero::before { background:linear-gradient(180deg,rgba(12,12,11,.45),rgba(12,12,11,.8)); }
+  .scroll { border-color:#6b665c; } .scroll::after { background:var(--acc); }
+  .marquee { transform:none; margin:0; background:#0c0c0b; color:#b9b2a2; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .marquee div { font:500 12px "Jost",sans-serif; letter-spacing:.4em; padding:16px 0; animation-duration:50s; }
+  .marquee span { padding:0 30px; }
+  section.alt { background:#121211; border-color:var(--line); }
+  .card,.svc { border:1px solid var(--line); background:#121211; }
+  .svc:hover { border-color:#6b665c; }
+  .svc.on { border-color:var(--acc); box-shadow:none; transform:none; background:#171614; }
+  .stats b,.card .price,.svc .pr,.done .code { font-weight:600; color:var(--acc); }
+  .stats b { font-size:40px; }
+  .svc .pr { font-size:26px; }
+  input,select,textarea { border:1px solid #3a3833 !important; }
+  .back,.bkback { font-weight:400; letter-spacing:.14em; }
+  footer { border-top:1px solid var(--line); }
+  header.solid { border-bottom-color:var(--line); }
+  .stats b,.card .price,.svc .pr,.done .code { font-family:"Jost","Noto Sans Thai",sans-serif; font-weight:400; letter-spacing:.02em; }
+  .svc .pr small,.card .price small { font-weight:300; }
+  @media (max-width:860px){ .stickybook{ box-shadow:none; } }
+
+  /* ===== SILVER accent ===== */
+  :root { --gold:#c4c8cf; --gold-2:#f1f2f5; --gold-3:#868c96; --acc:#c4c8cf; }
+  .btn { background:linear-gradient(180deg,#f6f7f9,#c4c8cf 55%,#868c96); border:1px solid #868c96; color:#101113; }
+  .btn:hover,.btn:active { background:transparent; color:#f1f2f5; border-color:#c4c8cf; }
+  .btn.ghost { background:transparent; color:#e6e8ec; border:1px solid #868c96; }
+  nav a.l:hover, nav a.l.on { border-color:#c4c8cf; }
+  .svc.on { border-color:#c4c8cf; background:#151618; }
+  .stats b,.card .price,.svc .pr,.done .code { color:#f1f2f5; }
+  .title .bar { background:linear-gradient(90deg,#f1f2f5,#868c96); height:2px; width:64px; }
+  .hero { background:radial-gradient(ellipse at 50% 40%, #17181a 0%, #0c0c0b 72%); }
+
+  /* ===== accounts, login, admin ===== */
+  .acct { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .mbox { position: relative; width: min(440px, 100%); max-height: 94vh; overflow: auto; background: #131314; border: 1px solid #3a3833; padding: 28px 24px 24px; margin: 0; }
+  .mbox h3 { font-size: 26px; margin-bottom: 6px; }
+  .mbox .mp { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  .mclose { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; padding: 6px 10px; }
+  .modal .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .linkbtn { background: none; border: 0; color: var(--gold-2); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 10px 0 0; display: block; }
+  .linkbtn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+  .acctbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #3a3833; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; color: #cfcbc2; }
+  .acctbar .linkbtn { padding: 0; display: inline; margin-left: 14px; }
+  .acctbar .btn { padding: 8px 18px; font-size: 12px; }
+  .bk.wide { max-width: 760px; }
+  .btn.wide { width: 100%; }
+  @media (max-width: 860px) { .acct { max-width: none; width: 100%; } }
+  .bitem { border-top: 1px solid var(--line); padding: 14px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .bitem:first-of-type { border-top: 0; }
+  .bitem .bt { font-weight: 600; }
+  .bitem .bs { color: var(--muted); font-size: 14px; }
+  .bitem .bs a { text-decoration: underline; }
+  .bitem.off { opacity: .55; }
+  .bitem .btn { padding: 8px 18px; font-size: 12px; }
+  .badge { display: inline-block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #5a564d; padding: 1px 8px; margin-left: 8px; color: var(--muted); vertical-align: middle; }
+  .bkc h4 { font: 600 13px "Jost", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .daystrip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; }
+  .daychip { flex: none; min-width: 58px; border: 1px solid #34343a; background: none; color: var(--ink); font: inherit; padding: 8px 6px; cursor: pointer; text-align: center; line-height: 1.3; }
+  .daychip small { display: block; color: var(--muted); font-size: 11px; }
+  .daychip b { display: block; font-size: 12px; color: var(--gold-2); min-height: 18px; }
+  .daychip.sel { border-color: var(--gold); background: #1b1b1d; }
+  .adnav { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .adnav input { margin: 0 !important; flex: 1; }
+  .adnav button { flex: none; background: none; border: 1px solid #34343a; color: var(--ink); font: inherit; padding: 11px 16px; cursor: pointer; }
+  .adform { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .adform .full { grid-column: 1 / -1; }
+  .okmsg { color: #9fd7a8; font-size: 14px; margin: 10px 0 0; }
+  .promo { max-width: 640px; margin: 0 auto; }
+  .promo .lead { text-align: center; margin: 0 auto 26px; }
+  .pwrap { perspective: 1400px; padding: 10px 0 26px; overflow: visible; }
+  .pcard { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 592 / 392; background: #000; border: 1px solid #5a564d; box-shadow: 0 30px 70px rgba(0,0,0,.7), 0 0 70px rgba(210,214,224,.14); color: #fff; padding: 5.6cqw 8.4cqw 4.6cqw; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .pcard.spin { animation: cardIn 2.1s cubic-bezier(.16,.84,.24,1) both; }
+  @keyframes cardIn { 0% { transform: rotate(-720deg) scale(.03); opacity: 0; } 14% { opacity: 1; } 100% { transform: rotate(0deg) scale(1); opacity: 1; } }
+  .pc-title { font: 400 3.5cqw/1.2 "Michroma", "Jost", sans-serif; letter-spacing: .3em; text-align: center; white-space: nowrap; margin-right: -.3em; }
+  .pc-line { height: .5cqw; background: #fff; margin: 0 .6cqw; }
+  .pc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.6cqw 2.9cqw; padding: 0 .4cqw; }
+  .pc-box { position: relative; aspect-ratio: 1; background: #fff; border-radius: 1.5cqw; display: flex; align-items: center; justify-content: center; color: #000; }
+  .pc-off { transform: rotate(-22deg); text-align: center; font: 400 3.7cqw/.95 "Archivo Black", "Jost", sans-serif; }
+  .pc-off small { display: block; font-size: 3cqw; }
+  .pc-foot { text-align: center; font: 600 3.1cqw/1 "Cormorant Garamond", serif; letter-spacing: .09em; }
+  .pc-x { position: absolute; inset: 8%; width: 84%; height: 84%; pointer-events: none; }
+  .pc-x path { fill: none; stroke: #000; stroke-width: 5; stroke-linecap: round; }
+  .pcard.go .pc-x path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: xdraw .42s ease-out forwards; animation-delay: calc(1.7s + var(--i) * .16s); }
+  .pcard.go .pc-x path + path { animation-delay: calc(1.7s + var(--i) * .16s + .2s); }
+  @keyframes xdraw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pcard.spin { animation: none; } .pcard.go .pc-x path { animation: none; stroke-dashoffset: 0; } }
+  .pinfo { text-align: center; margin-top: 4px; }
+  .pinfo .okmsg { font-size: 18px; margin: 10px 0 4px; }
+  .notice.promo { border: 2px solid var(--gold); background: #1b1b1d; color: #fff; font-size: 20px; line-height: 1.4; padding: 18px 20px; text-align: center; }
+  .bact { display: flex; gap: 8px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="main">
-    <h1 id="shop">Book an appointment</h1>
-    <p class="sub">Pick a service, a day and a time. It takes under a minute.</p>
-    <div id="err" class="err hidden"></div>
 
-    <section class="card">
-      <h2><span class="n">1</span>Choose a service</h2>
-      <div id="services"><div class="spin">Loading...</div></div>
-    </section>
+<header id="top">
+  <div class="wrap">
+    <a href="#home" class="brand" aria-label="Chernglay Cut Barbershop"><img src="data:image/png;base64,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" alt="Chernglay Cut Barbershop" width="842" height="248"></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav">
+      <a class="l" href="#about" data-i="nAbout">About</a>
+      <a class="l" href="#book" data-i="nServices">Book</a>
+      <a class="l" href="#/promotion" data-i="nPromo">Promotion</a>
+      <a class="l" href="#location" data-i="nLocation">Location</a>
+      <a class="l" href="#reviews" data-i="nReviews">Reviews</a>
+      <a class="l" href="#faq" data-i="nFaq">FAQ</a>
+      <button class="lang acct" id="acctBtn" type="button" data-i="nLogin">LOG IN</button>
+      <button class="lang" id="lang" type="button">TH</button>
+      <a class="btn" href="#book" data-i="nBook">BOOK</a>
+    </nav>
+  </div>
+</header>
 
-    <section class="card hidden" id="cardDate">
-      <h2><span class="n">2</span>Pick a date</h2>
-      <div class="calhead">
-        <button class="nav" id="prev" type="button" aria-label="Previous month">&#8249;</button>
-        <b id="calTitle"></b>
-        <button class="nav" id="next" type="button" aria-label="Next month">&#8250;</button>
+<main id="landing">
+  <section class="hero" id="home">
+    <div>
+      <h1 class="sr-only" id="heroName">Chernglay Cut Barbershop</h1>
+      <img class="herologo" src="data:image/png;base64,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" alt="Chernglay Cut Barbershop" width="842" height="148">
+      <div class="row">
+        <a class="btn bookLink" href="#book" data-i="bookNow">BOOK NOW</a>
       </div>
-      <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-      <div class="grid" id="calGrid"></div>
-      <div class="legend">Crossed-out days are fully booked.</div>
-    </section>
+    </div>
+    <div class="scroll" aria-hidden="true"></div>
+  </section>
+  <div class="marquee" aria-hidden="true"><div><span>CLEAN CUTS ✦</span><span>SHARP FADES ✦</span><span>FRESH BEARDS ✦</span><span>CHERNGTALAY ✦</span><span>PHUKET ✦</span><span>CLEAN CUTS ✦</span><span>SHARP FADES ✦</span><span>FRESH BEARDS ✦</span><span>CHERNGTALAY ✦</span><span>PHUKET ✦</span></div></div>
 
-    <section class="card hidden" id="cardTime">
-      <h2><span class="n">3</span>Pick a time</h2>
-      <div id="times"></div>
-    </section>
+  <section id="about">
+    <div class="wrap">
+      <div class="title"><h2 data-i="aboutT">About us</h2><div class="bar"></div></div>
+      <p class="lead" data-i="aboutP">A neighbourhood barbershop focused on precise cuts and a comfortable visit. Pick a service, choose a time that suits you, and we will take care of the rest.</p>
+      <div class="stats">
+        <div><b id="statHours">10-21</b><span data-i="statHours">OPEN DAILY</span></div>
+        <div><b id="statBarbers">2</b><span data-i="statBarbers">BARBERS</span></div>
+        <div><b id="statServices">5</b><span data-i="statServices">SERVICES</span></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="card hidden" id="cardInfo">
-      <h2><span class="n">4</span>Your details</h2>
-      <label for="name">Name</label>
-      <input id="name" autocomplete="name" maxlength="60" placeholder="Your name">
-      <label for="phone">Phone number</label>
-      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="e.g. 0812345678">
-    </section>
-  </div>
+  <section id="book" class="alt">
+    <div class="wrap">
+      <div class="title"><h2 data-i="servicesT">Services</h2><div class="bar"></div></div>
+      <div class="svcbox">
+        <div class="svclabel" data-i="selectService">SELECT A SERVICE</div>
+        <div id="svcList"></div>
+        <div class="svcsum" id="svcSum"></div>
+        <a class="btn wide" id="svcBook" href="#/book" data-i="bookThis">BOOK THIS SERVICE</a>
+      </div>
+      <p class="note" data-i="priceNote">Prices in Thai baht. Time is the length of your appointment.</p>
+    </div>
+  </section>
 
-  <div id="done" class="card done hidden">
-    <div class="tick">&#10003;</div>
-    <h1>You're booked!</h1>
-    <p class="sub">A confirmation was sent to your LINE chat. We'll send you reminders there too.</p>
-    <div id="doneRows"></div>
-    <button class="btn ghost" id="closeBtn" type="button">Close</button>
+  <section id="location">
+    <div class="wrap">
+      <div class="title"><h2 data-i="locationT">Location</h2><div class="bar"></div></div>
+      <div class="loc">
+        <div class="box">
+          <h3 id="locName">Chernglay Cut</h3>
+          <p><span class="k" data-i="address">Address</span><span id="locAddr"></span></p>
+          <p><span class="k" data-i="hours">Opening hours</span><span id="locHours"></span></p>
+          <p id="locPhoneRow"><span class="k" data-i="phone">Phone</span><a id="locPhone" href="#"></a></p>
+          <a class="btn ghost hidden" id="mapBtn" target="_blank" rel="noopener" data-i="openMap">OPEN IN GOOGLE MAPS</a>
+        </div>
+        <div class="mapbox" id="mapbox"><span data-i="mapSoon">Map coming soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <div class="title"><h2 data-i="reviewsT">Reviews</h2><div class="bar"></div></div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="title"><h2 data-i="faqT">FAQ</h2><div class="bar"></div></div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<main id="bookPage" class="hidden">
+  <section class="alt bookpage">
+    <div class="wrap">
+      <a class="back" href="#book" data-i="back">&larr; Back to services</a>
+      <div class="title"><h2 data-i="bookT">Book your chair</h2><div class="bar"></div></div>
+      <p class="lead" style="margin-bottom:34px" data-i="bookP">Pick a service, a date and a time. Book as a guest or log in with your email.</p>
+      <div class="bk">
+        <div id="bkForm">
+          <div class="acctbar" id="bkAcct"></div>
+          <div id="bkErr" class="err hidden" role="alert"></div>
+
+          <div class="bkc">
+            <h3><span class="n">1</span><span data-i="bk1">Choose a service</span></h3>
+            <select id="bkSvc" aria-label="Service"></select>
+          </div>
+
+          <div class="bkc">
+            <h3><span class="n">2</span><span data-i="bk2">Pick a date</span></h3>
+            <div class="calhead">
+              <button class="navb" id="calPrev" type="button" aria-label="Previous month">&#8249;</button>
+              <b id="calTitle"></b>
+              <button class="navb" id="calNext" type="button" aria-label="Next month">&#8250;</button>
+            </div>
+            <div class="dow" id="dow"></div>
+            <div class="grid" id="calGrid"></div>
+            <div class="legend" data-i="bkLegend">Crossed-out days are fully booked.</div>
+          </div>
+
+          <div class="bkc hidden" id="bkTimeCard">
+            <h3><span class="n">3</span><span data-i="bk3">Pick a time</span></h3>
+            <div id="bkTimes"></div>
+          </div>
+
+          <div class="bkc hidden" id="bkInfoCard">
+            <h3><span class="n">4</span><span data-i="bk4">Your details</span></h3>
+            <label for="bkName" data-i="bkName">Name</label>
+            <input id="bkName" autocomplete="name" maxlength="60">
+            <label for="bkPhone" data-i="bkPhone">Phone number</label>
+            <input id="bkPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="0812345678">
+            <div id="bkEmailRow">
+              <label for="bkEmail"><span data-i="bkEmail">Email</span> <small data-i="bkOpt">(for confirmation and reminders)</small></label>
+              <input id="bkEmail" type="email" autocomplete="email" maxlength="100">
+            </div>
+            <input class="hp" id="bkWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="notice" id="bkNotice"></div>
+            <div class="sumline" id="bkSum"></div>
+            <button class="btn wide" id="bkGo" type="button" disabled data-i="bkConfirm">CONFIRM BOOKING</button>
+          </div>
+
+          <details class="cancelbox" id="cancelBox">
+            <summary data-i="bkCancelQ">Need to cancel?</summary>
+            <div class="cb">
+              <p id="bkCancelP"></p>
+              <label for="cId" data-i="bkCode">Booking code</label>
+              <input id="cId" placeholder="BK-ABC123" maxlength="12" autocapitalize="characters">
+              <label for="cPhone" data-i="bkPhone2">Phone number</label>
+              <input id="cPhone" type="tel" inputmode="tel" maxlength="16">
+              <button class="btn ghost" id="cGo" type="button" data-i="bkCancelGo">CANCEL BOOKING</button>
+              <div class="cmsg" id="cMsg"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="bkc done hidden" id="bkDone"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="accountPage" class="hidden">
+  <section class="alt bookpage">
+    <div class="wrap">
+      <a class="back" href="#home" data-i="backHome">&larr; Back to home</a>
+      <div class="title"><h2 data-i="acT">My account</h2><div class="bar"></div></div>
+      <div class="bk" id="acBody" style="margin-top:30px"></div>
+    </div>
+  </section>
+</main>
+
+<main id="adminPage" class="hidden">
+  <section class="alt bookpage">
+    <div class="wrap">
+      <a class="back" href="#home" data-i="backHome">&larr; Back to home</a>
+      <div class="title"><h2 data-i="adT">Shop admin</h2><div class="bar"></div></div>
+      <div class="bk wide" id="adBody" style="margin-top:30px"></div>
+    </div>
+  </section>
+</main>
+
+<main id="promoPage" class="hidden">
+  <section class="alt bookpage">
+    <div class="wrap">
+      <a class="back" href="#home" data-i="backHome">&larr; Back to home</a>
+      <div class="title"><h2 data-i="prT">Promotion</h2><div class="bar"></div></div>
+      <div class="promo" id="prBody" style="margin-top:30px"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="mbox bk">
+    <button class="mclose" id="lgClose" type="button" aria-label="Close">&times;</button>
+    <h3 id="lgT" data-i="lgT">Log in</h3>
+    <p class="mp" id="lgP"></p>
+    <div id="lgErr" class="err hidden" role="alert"></div>
+    <div id="lgS1">
+      <label for="lgEmail" data-i="bkEmail">Email</label>
+      <input id="lgEmail" type="email" autocomplete="email" maxlength="100">
+      <input class="hp" id="lgWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn wide" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
+    </div>
+    <div id="lgS2" class="hidden">
+      <label for="lgCode" data-i="lgCode">6-digit code</label>
+      <input id="lgCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+      <button class="btn wide" id="lgGo" type="button" data-i="lgGo">LOG IN</button>
+      <button class="linkbtn" id="lgResend" type="button"></button>
+      <button class="linkbtn" id="lgBack" type="button" data-i="lgBack">Use a different email</button>
+    </div>
   </div>
 </div>
 
-<div class="bar" id="bar">
-  <div class="in">
-    <div class="sum" id="sum"></div>
-    <button class="btn" id="go" type="button" disabled>Confirm booking</button>
+<a class="btn stickybook bookLink" href="#book" data-i="bookNow">BOOK NOW</a>
+
+<footer>
+  <div class="wrap">
+    <div class="soc" id="social"></div>
+    <div>&copy; <span id="year"></span> <span id="footName">Chernglay Cut</span></div>
   </div>
-</div>
+</footer>
 
 <script>
-var API_URL = "https://script.google.com/macros/s/AKfycbwIlonJUGLeiR_bD0JcvQNn99NhU86r8w4n4Iggp6g1cZnHeu5lToOyWseVobHWLPMOQg/exec";
-var LIFF_ID = "2012830483-KGVxLEdb";
+/* ============================================================
+   EDIT HERE: your shop details. Everything on the page reads from this block.
+   Leave a value as "" to hide that item.
+   ============================================================ */
+var SHOP = {
+  name: "CHERNGLAY CUT",
+  apiUrl: "https://script.google.com/macros/s/AKfycbwIlonJUGLeiR_bD0JcvQNn99NhU86r8w4n4Iggp6g1cZnHeu5lToOyWseVobHWLPMOQg/exec",  // your Apps Script web app URL (ends with /exec). Required for booking.
+  heroImage: "",        // e.g. "hero.jpg" (upload a photo of the shop to the same repo)
+  address:  { en: "Add your address here", th: "ใส่ที่อยู่ร้านที่นี่" },
+  hours:    { en: "Every day, 10:00 - 21:00", th: "ทุกวัน 10:00 - 21:00 น." },
+  phone: "",            // e.g. "081 234 5678"
+  mapUrl: "",           // Google Maps share link of your shop
+  mapEmbed: "",         // Google Maps > Share > Embed a map > copy only the src="..." address
+  reviewsUrl: "",       // link to your Google Maps reviews
+  instagram: "", facebook: "", tiktok: "",
+  /* Real customer reviews only. Example:
+     { text: { en: "Best fade in town.", th: "เฟดเนี้ยบที่สุด" }, who: "Customer name", stars: 5 } */
+  reviews: [],
+  depositPercent: 50,   // deposit = this % of the price (rounded). To set one service by hand, add deposit: 300 to its line.
+  services: [          // keys must match SERVICES in Code.gs
+    { key: "haircut",    en: "Haircut",                th: "ตัดผม",                          price: 600 },
+    { key: "design",     en: "Haircut + design",       th: "ตัดผม + ลายออกแบบ",              price: 800 },
+    { key: "wash",       en: "Haircut + wash",         th: "ตัดผม + สระผม",                  price: 800 },
+    { key: "beard",      en: "Haircut + Beard",        th: "ตัดผม + แต่งหนวดเครา",           price: 800 },
+    { key: "beard_wash", en: "Haircut + beard + wash", th: "ตัดผม + แต่งหนวดเครา + สระผม",   price: 1000 }
+  ],
+  faq: [
+    { q: { en: "What are your opening hours?", th: "ร้านเปิดกี่โมง?" },
+      a: { en: "We are open every day from 10:00 to 21:00.", th: "เปิดทุกวัน 10:00 - 21:00 น." } },
+    { q: { en: "How do I book?", th: "จองคิวอย่างไร?" },
+      a: { en: "Go to the Book section on this page, choose a service, a date and a time, then enter your name, phone number and email. It takes under a minute.", th: "ไปที่ส่วน Book ในหน้านี้ เลือกบริการ วัน และเวลา แล้วกรอกชื่อ เบอร์โทร และอีเมล ใช้เวลาไม่ถึงนาที" } },
+    { q: { en: "Do I need an account?", th: "ต้องสมัครสมาชิกไหม?" },
+      a: { en: "No. You can book as a guest with your name, phone number and email. If you log in with your email (we send you a 6-digit code, no password needed) you can see and cancel your bookings, and your details are filled in next time.", th: "ไม่จำเป็น จองแบบแขกได้ด้วยชื่อ เบอร์โทร และอีเมล ถ้าล็อกอินด้วยอีเมล (เราส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน) จะดูและยกเลิกคิวได้ และครั้งหน้าไม่ต้องกรอกข้อมูลซ้ำ" } },
+    { q: { en: "How far ahead can I book?", th: "จองล่วงหน้าได้นานแค่ไหน?" },
+      a: { en: "Up to 30 days ahead.", th: "จองล่วงหน้าได้ไม่เกิน 30 วัน" } },
+    { q: { en: "Can I choose my barber?", th: "เลือกช่างได้ไหม?" },
+      a: { en: "Not at the moment. We assign an available barber when you book.", th: "ตอนนี้ยังไม่สามารถเลือกช่างได้ ระบบจะจัดช่างที่ว่างให้ตอนจอง" } },
+    { q: { en: "Is there a deposit?", th: "มีมัดจำไหม?" },
+      a: { en: "Yes, a deposit of 50% of the service price (for example 300 THB for a 600 THB haircut). It is forfeited if you cancel less than 24 hours before your appointment or do not show up.", th: "มีครับ มัดจำ 50% ของราคาบริการ (เช่น ตัดผม 600 บาท มัดจำ 300 บาท) หากยกเลิกน้อยกว่า 24 ชั่วโมงก่อนคิว หรือไม่มาตามนัด จะถูกยึดมัดจำ" } },
+    { q: { en: "How do I cancel?", th: "ยกเลิกคิวอย่างไร?" },
+      a: { en: "Log in with your email and open My account, or use \"Need to cancel?\" in the Book section with your booking code and phone number. Free cancellation is available up to 24 hours before your appointment.", th: "ล็อกอินด้วยอีเมลแล้วเปิดหน้า My account หรือใช้ \"ต้องการยกเลิก?\" ในส่วน Book โดยกรอกรหัสการจองและเบอร์โทร ยกเลิกได้ฟรีจนถึง 24 ชั่วโมงก่อนคิว" } },
+    { q: { en: "Will I get a reminder?", th: "มีแจ้งเตือนก่อนถึงคิวไหม?" },
+      a: { en: "Yes. We email you a confirmation right after you book, and a reminder 3 hours before your appointment.", th: "มีครับ เราส่งอีเมลยืนยันทันทีหลังจอง และเตือนล่วงหน้า 3 ชั่วโมงก่อนคิว (อีเมลเตือนเป็นภาษาอังกฤษ)" } }
+  ]
+};
+
+var T = {
+  en: { brandSub: "BARBERSHOP", nAbout: "About", nServices: "Book", nLocation: "Location", nReviews: "Reviews", nFaq: "FAQ", nBook: "BOOK",
+        tagline: "Clean cuts, sharp fades and a relaxed chair.", bookNow: "BOOK NOW", viewServices: "VIEW SERVICES",
+        aboutT: "About us", aboutP: "A neighbourhood barbershop focused on precise cuts and a comfortable visit. Pick a service, choose a time that suits you, and we will take care of the rest.",
+        statHours: "OPEN DAILY", statBarbers: "BARBERS", statServices: "SERVICES",
+        servicesT: "Book", selectService: "SELECT A SERVICE", bookThis: "BOOK THIS SERVICE", selected: "Selected", deposit: "Deposit", priceNote: "Prices in Thai baht.",
+        locationT: "Location", address: "Address", hours: "Opening hours", phone: "Phone", openMap: "OPEN IN GOOGLE MAPS", mapSoon: "Map coming soon",
+        reviewsT: "Reviews", noReviews: "Reviews from our customers will appear here.", seeReviews: "SEE REVIEWS ON GOOGLE",
+        faqT: "FAQ", bookT: "Book your chair", bookP: "Pick a service, a date and a time. Book as a guest or log in with your email.",
+        back: "\u2190 Back to services", bkLegend: "Crossed-out days are fully booked.", bk1: "Choose a service", bk2: "Pick a date", bk3: "Pick a time", bk4: "Your details",
+        bkName: "Name", bkPhone: "Phone number", bkEmail: "Email", bkOpt: "(optional, for confirmation and reminders)", bkConfirm: "CONFIRM BOOKING", bkBusy: "BOOKING...",
+        bkNotice: "Deposit {amt} THB ({pct}%). Free cancellation until {h} hours before your appointment. If you cancel later or do not show up, the deposit is forfeited.",
+        loading: "Loading...", bkNoTimes: "No times left on this day. Please pick another date.", bkNet: "Could not reach the server. Please check your connection and try again.", bkNoSetup: "Online booking is not set up yet.",
+        bkDoneT: "You're booked!", bkCodeT: "Your booking code", bkKeep: "Keep this code. You need it to cancel.", bkEmailSent: "A confirmation was sent to your email.", bkNoEmail: "No email was given, so please save your booking code.", bkAgain: "MAKE ANOTHER BOOKING",
+        rService: "Service", rDate: "Date", rTime: "Time", rPrice: "Price",
+        bkCancelQ: "Need to cancel?", bkCancelP: "Enter your booking code and phone number. Free cancellation is available until {h} hours before your appointment.", bkCode: "Booking code", bkPhone2: "Phone number", bkCancelGo: "CANCEL BOOKING" },
+  th: { brandSub: "ร้านตัดผม", nAbout: "เกี่ยวกับเรา", nServices: "จองคิว", nLocation: "สถานที่", nReviews: "รีวิว", nFaq: "คำถาม", nBook: "จองคิว",
+        tagline: "ตัดสะอาด ทรงเนี้ยบ นั่งสบาย", bookNow: "จองคิว", viewServices: "ดูบริการ",
+        aboutT: "เกี่ยวกับเรา", aboutP: "ร้านตัดผมชายใกล้บ้านที่ใส่ใจทุกรายละเอียด เลือกบริการ เลือกเวลาที่สะดวก ที่เหลือให้เราดูแล",
+        statHours: "เปิดทุกวัน", statBarbers: "ช่างตัดผม", statServices: "บริการ",
+        servicesT: "จองคิว", selectService: "เลือกบริการ", bookThis: "จองบริการนี้", selected: "ที่เลือก", deposit: "มัดจำ", priceNote: "ราคาเป็นเงินบาท",
+        locationT: "สถานที่", address: "ที่อยู่", hours: "เวลาเปิด-ปิด", phone: "โทรศัพท์", openMap: "เปิดใน GOOGLE MAPS", mapSoon: "แผนที่เร็ว ๆ นี้",
+        reviewsT: "รีวิว", noReviews: "รีวิวจากลูกค้าจะแสดงที่นี่", seeReviews: "ดูรีวิวบน GOOGLE",
+        faqT: "คำถามที่พบบ่อย", bookT: "จองคิวของคุณ", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอินด้วยอีเมล",
+        back: "\u2190 กลับไปเลือกบริการ", bkLegend: "วันที่ขีดฆ่าคือคิวเต็ม", bk1: "เลือกบริการ", bk2: "เลือกวัน", bk3: "เลือกเวลา", bk4: "ข้อมูลของคุณ",
+        bkName: "ชื่อ", bkPhone: "เบอร์โทรศัพท์", bkEmail: "อีเมล", bkOpt: "(ไม่บังคับ ใช้รับการยืนยันและการแจ้งเตือน)", bkConfirm: "ยืนยันการจอง", bkBusy: "กำลังจอง...",
+        bkNotice: "มัดจำ {amt} บาท ({pct}%) ยกเลิกได้ฟรีจนถึง {h} ชั่วโมงก่อนคิว หากยกเลิกหลังจากนั้นหรือไม่มาตามนัด จะถูกยึดมัดจำ",
+        loading: "กำลังโหลด...", bkNoTimes: "วันนี้ไม่มีเวลาว่าง กรุณาเลือกวันอื่น", bkNet: "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่", bkNoSetup: "ระบบจองออนไลน์ยังไม่พร้อมใช้งาน",
+        bkDoneT: "จองสำเร็จ!", bkCodeT: "รหัสการจองของคุณ", bkKeep: "เก็บรหัสนี้ไว้ ใช้สำหรับยกเลิกคิว", bkEmailSent: "ส่งการยืนยันไปที่อีเมลของคุณแล้ว", bkNoEmail: "ไม่ได้ใส่อีเมล กรุณาจดรหัสการจองไว้", bkAgain: "จองคิวอีกครั้ง",
+        rService: "บริการ", rDate: "วันที่", rTime: "เวลา", rPrice: "ราคา",
+        bkCancelQ: "ต้องการยกเลิก?", bkCancelP: "กรอกรหัสการจองและเบอร์โทร ยกเลิกได้ฟรีจนถึง {h} ชั่วโมงก่อนคิว", bkCode: "รหัสการจอง", bkPhone2: "เบอร์โทรศัพท์", bkCancelGo: "ยกเลิกการจอง" }
+};
+
+Object.assign(T.en, {
+  nLogin: "LOG IN", bookP: "Pick a service, a date and a time. Book as a guest or log in with your email.",
+  bkOpt: "(we email your confirmation and reminders)",
+  bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
+  backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
+  lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
+  lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
+  guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
+  inBar: "Logged in as {e}", myBookings: "My bookings", logout: "Log out", relogin: "Your login expired. Please log in again.",
+  acLoginP: "Log in with your email to see and manage your bookings.", acLoading: "Loading...",
+  acProfile: "Your details", acName: "Name", acPhone: "Phone number", acSave: "SAVE", acSaved: "Saved.",
+  acUpcoming: "Upcoming bookings", acPast: "Past bookings", acNone: "No upcoming bookings.", acNonePast: "No past bookings yet.",
+  acCancel: "CANCEL", acSure: "TAP AGAIN TO CANCEL", acLocked: "Free cancellation has closed. Please contact the shop.", acLoyalty: "Loyalty card: coming soon.",
+  acAdmin: "OPEN ADMIN PAGE", stConfirmed: "Confirmed", stCancelled: "Cancelled", stShop: "Cancelled by shop",
+  adNot: "This account is not a shop admin. Log in with the owner email.", adNext: "Next days", adBookings: "Bookings", adNoBookings: "No bookings on this day.",
+  adClosures: "Closed hours", adNoClosures: "No closures on this day.", adReopen: "REOPEN", adCloseT: "Close hours or a barber",
+  adFrom: "From", adTo: "To", adOpenTime: "Opening time", adCloseTime: "Closing time", adBarbers: "Who is off", adAll: "All barbers (shop closed)", adOneOff: "{n} barber off",
+  adNote: "Note (optional)", adCloseGo: "CLOSE", adToday: "Today", adWhole: "Leave From/To empty to close the whole day.",
+  adClosed: "Closed.", adClash: "Closed. {n} existing booking(s) in that time were NOT cancelled. Cancel them above if needed.", adOpened: "Reopened.",
+  adCancelled: "Booking cancelled. The customer was emailed.", deposit2: "Deposit",
+  stCompleted: "Completed", dn: "DONE", undo: "UNDO", stampsLbl: "Card",
+  nPromo: "Promotion", prT: "Promotion", prLead: "Your stamp card. Every finished cut gets a cross. 5th cut: 40% OFF. 10th cut: 60% OFF.", prLogin: "Log in with your email to see your stamp card.", prCard: "Card {c}", prStamps: "{n} of {t} boxes ticked", prNext: "Your next cut: {p}% OFF", prShow: "Show this card to your barber.", prTap: "Tap the card to play the animation again.", acCard: "VIEW MY STAMP CARD",
+  adDoneMsg: "Marked as done. Box {n} of {t} ticked.", adDiscountMsg: "{name}: give {p}% OFF today! (box {n} of {t})", adUndone: "Undone. Box {n} of {t}.", adNextOff: "Next cut: {p}% OFF"
+});
+Object.assign(T.th, {
+  nLogin: "ล็อกอิน", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอินด้วยอีเมล",
+  bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
+  bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
+  backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
+  lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
+  lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
+  lgResend: "ส่งรหัสใหม่", lgResendIn: "ส่งรหัสใหม่ได้ใน {s} วินาที", lgSending: "กำลังส่ง...", lgChecking: "กำลังตรวจสอบ...",
+  guestBar: "กำลังจองแบบแขก ล็อกอินเพื่อบันทึกข้อมูลและจัดการคิวของคุณ", loginBtn: "ล็อกอิน",
+  inBar: "ล็อกอินเป็น {e}", myBookings: "คิวของฉัน", logout: "ออกจากระบบ", relogin: "การล็อกอินหมดอายุ กรุณาล็อกอินอีกครั้ง",
+  acLoginP: "ล็อกอินด้วยอีเมลเพื่อดูและจัดการคิวของคุณ", acLoading: "กำลังโหลด...",
+  acProfile: "ข้อมูลของคุณ", acName: "ชื่อ", acPhone: "เบอร์โทรศัพท์", acSave: "บันทึก", acSaved: "บันทึกแล้ว",
+  acUpcoming: "คิวที่กำลังจะมาถึง", acPast: "คิวที่ผ่านมา", acNone: "ยังไม่มีคิวที่จะมาถึง", acNonePast: "ยังไม่มีประวัติ",
+  acCancel: "ยกเลิก", acSure: "กดอีกครั้งเพื่อยกเลิก", acLocked: "หมดเวลายกเลิกฟรีแล้ว กรุณาติดต่อร้าน", acLoyalty: "บัตรสะสมแต้ม: เร็ว ๆ นี้",
+  acAdmin: "เปิดหน้าแอดมิน", stConfirmed: "ยืนยันแล้ว", stCancelled: "ยกเลิกแล้ว", stShop: "ร้านยกเลิก",
+  adNot: "บัญชีนี้ไม่ใช่แอดมินร้าน กรุณาล็อกอินด้วยอีเมลของเจ้าของร้าน", adNext: "วันถัดไป", adBookings: "รายการจอง", adNoBookings: "วันนี้ไม่มีคิว",
+  adClosures: "ช่วงที่ปิด", adNoClosures: "วันนี้ไม่มีการปิดคิว", adReopen: "เปิดคืน", adCloseT: "ปิดคิวบางช่วงหรือช่างบางคน",
+  adFrom: "ตั้งแต่", adTo: "ถึง", adOpenTime: "เวลาเปิด", adCloseTime: "เวลาปิด", adBarbers: "ใครหยุด", adAll: "ช่างทุกคน (ร้านปิด)", adOneOff: "ช่างหยุด {n} คน",
+  adNote: "หมายเหตุ (ไม่บังคับ)", adCloseGo: "ปิดคิว", adToday: "วันนี้", adWhole: "ปล่อยตั้งแต่/ถึงว่างไว้เพื่อปิดทั้งวัน",
+  adClosed: "ปิดคิวแล้ว", adClash: "ปิดคิวแล้ว แต่มี {n} คิวในช่วงนั้นที่ยังไม่ถูกยกเลิก ยกเลิกด้านบนได้ถ้าต้องการ", adOpened: "เปิดคืนแล้ว",
+  adCancelled: "ยกเลิกคิวแล้ว และส่งอีเมลแจ้งลูกค้าแล้ว", deposit2: "มัดจำ",
+  stCompleted: "ตัดเสร็จแล้ว", dn: "ตัดเสร็จ", undo: "ย้อนกลับ", stampsLbl: "บัตร",
+  nPromo: "โปรโมชั่น", prT: "โปรโมชั่น", prLead: "บัตรสะสมของคุณ ตัดเสร็จทุกครั้งจะได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prLogin: "ล็อกอินด้วยอีเมลเพื่อดูบัตรสะสมของคุณ", prCard: "บัตรใบที่ {c}", prStamps: "ประทับแล้ว {n} จาก {t} ช่อง", prNext: "ครั้งหน้าลด {p}%", prShow: "แสดงบัตรนี้กับช่างได้เลย", prTap: "แตะที่บัตรเพื่อดูแอนิเมชันอีกครั้ง", acCard: "ดูบัตรสะสมของฉัน",
+  adDoneMsg: "บันทึกว่าตัดเสร็จแล้ว ประทับช่องที่ {n} จาก {t}", adDiscountMsg: "{name}: ลดราคา {p}% วันนี้! (ช่องที่ {n} จาก {t})", adUndone: "ย้อนกลับแล้ว ช่องที่ {n} จาก {t}", adNextOff: "ครั้งหน้าลด {p}%"
+});
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var S = { svc: null, days: {}, months: [], ym: null, date: null, time: null, busy: false };
-  var PHONE_RE = /^\+?[0-9][0-9\s\-]{7,14}$/;
+  var lang = "en";
+  try {
+    var saved = localStorage.getItem("lang");
+    lang = saved || ((navigator.language || "").toLowerCase().indexOf("th") === 0 ? "th" : "en");
+  } catch (e) {}
+  var ok = function (v) { return v && String(v).indexOf("PASTE_YOUR") < 0; };
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function pick(o) { return o && typeof o === "object" ? (o[lang] || o.en || "") : (o || ""); }
+
+  var sel = 0;
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function dep(s) { return s.deposit != null ? s.deposit : Math.round(s.price * (SHOP.depositPercent || 50) / 100); }
+  function renderSvc() {
+    var list = $("svcList"); list.innerHTML = "";
+    SHOP.services.forEach(function (s, i) {
+      var b = el("button", "svc" + (i === sel ? " on" : "")); b.type = "button";
+      b.appendChild(el("span", "dot"));
+      b.appendChild(el("span", "nm", pick(s)));
+      var pr = el("span", "pr", fmt(s.price) + "\u0E3F");
+      pr.appendChild(el("small", "", T[lang].deposit + ": \u0E3F" + fmt(dep(s))));
+      b.appendChild(pr);
+      b.onclick = function () { setSel(i); };
+      list.appendChild(b);
+    });
+    var c = SHOP.services[sel], sum = $("svcSum"); sum.innerHTML = "";
+    $("svcBook").href = "#/book?service=" + c.key;
+    sum.appendChild(document.createTextNode(T[lang].selected + ": "));
+    sum.appendChild(el("b", "", pick(c) + " \u00B7 " + fmt(c.price) + " THB"));
+    sum.appendChild(document.createTextNode(" \u00B7 " + T[lang].deposit + " " + fmt(dep(c)) + " THB"));
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    $("lang").textContent = lang === "en" ? "TH" : "EN";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i]"), function (n) { n.textContent = T[lang][n.getAttribute("data-i")]; });
+
+    $("locAddr").textContent = pick(SHOP.address);
+    $("locHours").textContent = pick(SHOP.hours);
+
+    renderSvc(); renderBk(); renderDone(); renderAuth(); renderAcct(); renderAdm(); renderPromo(); renderLogin();
+
+    var rl = $("reviewList"); rl.innerHTML = "";
+    if (SHOP.reviews.length) {
+      SHOP.reviews.forEach(function (r) {
+        var q = el("div", "rev quote");
+        q.style.marginBottom = "26px";
+        q.appendChild(el("div", "stars", new Array((r.stars || 5) + 1).join("★")));
+        q.appendChild(el("p", "", "“" + pick(r.text) + "”"));
+        q.appendChild(el("span", "", r.who || ""));
+        rl.appendChild(q);
+      });
+    } else {
+      var empty = el("div", "rev"); empty.appendChild(el("p", "", T[lang].noReviews)); rl.appendChild(empty);
+    }
+    if (SHOP.reviewsUrl) {
+      var wrap = el("div", "rev"); var a = el("a", "btn ghost", T[lang].seeReviews);
+      a.href = SHOP.reviewsUrl; a.target = "_blank"; a.rel = "noopener"; wrap.appendChild(a); rl.appendChild(wrap);
+    }
+
+    var fl = $("faqList"); fl.innerHTML = "";
+    SHOP.faq.forEach(function (f) {
+      var d = el("details"); d.appendChild(el("summary", "", pick(f.q))); d.appendChild(el("p", "", pick(f.a))); fl.appendChild(d);
+    });
+  }
+
+  /* one-time setup */
+  document.title = SHOP.name + " Barbershop";
+  $("locName").textContent = SHOP.name; $("footName").textContent = SHOP.name;
+  $("year").textContent = new Date().getFullYear();
+  $("statBarbers").textContent = "2"; $("statServices").textContent = SHOP.services.length;
+
+  if (SHOP.heroImage) { var h = document.querySelector(".hero"); h.style.backgroundImage = "url('" + SHOP.heroImage + "')"; h.classList.add("has-img"); }
+
+
+  if (SHOP.phone) { $("locPhone").textContent = SHOP.phone; $("locPhone").href = "tel:" + SHOP.phone.replace(/[^\d+]/g, ""); } else { $("locPhoneRow").classList.add("hidden"); }
+  if (SHOP.mapUrl) { $("mapBtn").href = SHOP.mapUrl; $("mapBtn").classList.remove("hidden"); }
+  if (SHOP.mapEmbed) { var f = document.createElement("iframe"); f.src = SHOP.mapEmbed; f.loading = "lazy"; f.title = "Map"; $("mapbox").innerHTML = ""; $("mapbox").appendChild(f); }
+
+  var soc = $("social");
+  [["Instagram", SHOP.instagram], ["Facebook", SHOP.facebook], ["TikTok", SHOP.tiktok]].forEach(function (s) {
+    if (!s[1]) return; var a = el("a", "", s[0]); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; soc.appendChild(a);
+  });
+
+  /* nav behaviour */
+  var header = document.querySelector("header"), nav = $("nav"), burger = $("burger");
+  function onScroll() { header.classList.toggle("solid", window.scrollY > 40 || document.body.classList.contains("on-book")); document.body.classList.toggle("scrolled", window.scrollY > 500); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  burger.onclick = function () { var o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+  Array.prototype.forEach.call(nav.querySelectorAll("a"), function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); });
+  $("lang").onclick = function () { lang = lang === "en" ? "th" : "en"; try { localStorage.setItem("lang", lang); } catch (e) {} render(); };
+
+  /* highlight the current section in the menu */
+  var links = {}; Array.prototype.forEach.call(nav.querySelectorAll("a.l"), function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { Object.keys(links).forEach(function (k) { links[k].classList.toggle("on", k === e.target.id); }); } });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function (k) { var s = $(k); if (s) io.observe(s); });
+  }
+
+  /* ---------- booking on this page ---------- */
+  var BK = { days: {}, months: [], ym: null, date: null, time: null, slots: null, busy: false, started: false, done: null };
+  var PHONE_RE = /^\+?[0-9][0-9\s\-]{7,14}$/, EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var CANCEL_H = SHOP.cancelHours || 24, DEP_PCT = SHOP.depositPercent || 50;
+
+  function loc() { return lang === "th" ? "th-TH-u-ca-gregory" : "en-GB"; }
+  function fill(t, m) { return t.replace(/\{(\w+)\}/g, function (x, k) { return m[k] !== undefined ? m[k] : x; }); }
+  function svcNow() { return SHOP.services[sel]; }
+  function fmtDay(ds) { return new Date(ds + "T12:00:00").toLocaleDateString(loc(), { weekday: "short", day: "numeric", month: "short" }); }
 
   function api(action, data) {
-    var body = JSON.stringify(Object.assign({ action: action }, data || {}));
-    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
-      .then(function (r) { return r.json(); });
+    if (!ok(SHOP.apiUrl)) return Promise.reject(new Error("not configured"));
+    return fetch(SHOP.apiUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(Object.assign({ action: action }, data || {})) }).then(function (r) { return r.json(); });
   }
-  function showErr(msg) {
-    var e = $('err'); e.textContent = msg; e.classList.remove('hidden');
-    e.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  function clearErr() { $('err').classList.add('hidden'); }
-  function fmtDate(ds) {
-    return new Date(ds + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
+  function bkErr(msg) {
+    var e = $("bkErr");
+    if (!msg) { e.classList.add("hidden"); return; }
+    e.textContent = msg; e.classList.remove("hidden");
   }
 
-  /* ---- 1. services ---- */
-  function renderServices(list) {
-    var box = $('services'); box.innerHTML = '';
-    list.forEach(function (s) {
-      var b = el('button', 'opt'); b.type = 'button';
-      var left = el('div'); left.appendChild(el('div', 't', s.name)); left.appendChild(el('div', 'd', s.minutes + ' min'));
-      b.appendChild(left); b.appendChild(el('div', 'p', s.price + ' THB'));
-      b.onclick = function () { pickService(s, b); };
-      box.appendChild(b);
+  function setSel(i) {
+    if (i === sel) return;
+    sel = i; BK.date = null; BK.time = null; BK.slots = null;
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden");
+    bkErr("");
+    renderSvc(); renderBk();
+    if (BK.started) loadDays();
+  }
+
+  function renderBk() {
+    var s = $("bkSvc"); s.innerHTML = "";
+    SHOP.services.forEach(function (x, i) {
+      var o = document.createElement("option"); o.value = i; o.textContent = pick(x) + " - " + fmt(x.price) + "฿"; s.appendChild(o);
     });
-  }
-  function pickService(s, btn) {
-    clearErr();
-    S.svc = s; S.date = null; S.time = null;
-    Array.prototype.forEach.call($('services').children, function (c) { c.classList.remove('sel'); });
-    btn.classList.add('sel');
-    $('cardTime').classList.add('hidden'); $('cardInfo').classList.add('hidden');
-    $('cardDate').classList.remove('hidden');
-    $('calGrid').innerHTML = '<div class="spin" style="grid-column:1/-1">Loading dates...</div>';
-    update();
-    loadDays(true);
-    $('cardDate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    s.value = String(sel);
+    $("bkNotice").textContent = fill(T[lang].bkNotice, { amt: fmt(dep(svcNow())), pct: DEP_PCT, h: CANCEL_H });
+    $("bkCancelP").textContent = fill(T[lang].bkCancelP, { h: CANCEL_H });
+    var dw = $("dow"); dw.innerHTML = "";
+    for (var i = 0; i < 7; i++) dw.appendChild(el("span", "", new Date(2023, 0, 1 + i).toLocaleDateString(loc(), { weekday: "short" })));
+    $("bkGo").textContent = BK.busy ? T[lang].bkBusy : T[lang].bkConfirm;
+    renderCal(); renderTimes(); updateSum();
   }
 
-  /* ---- 2. calendar ---- */
-  function loadDays(resetMonth) {
-    return api('days', { service: S.svc.key }).then(function (r) {
-      if (!r.ok) { showErr(r.error); return; }
-      S.days = r.days;
-      var keys = Object.keys(S.days).sort();
-      S.months = keys.map(function (k) { return k.slice(0, 7); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
-      if (resetMonth || !S.ym || S.months.indexOf(S.ym) < 0) S.ym = S.months[0];
+  function loadDays() {
+    var g = $("calGrid"); g.innerHTML = ""; g.appendChild(el("div", "spin", T[lang].loading));
+    return api("days", { service: svcNow().key }).then(function (r) {
+      if (!r.ok) { bkErr(r.error); return; }
+      BK.days = r.days;
+      var keys = Object.keys(BK.days).sort();
+      BK.months = keys.map(function (k) { return k.slice(0, 7); }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      if (!BK.ym || BK.months.indexOf(BK.ym) < 0) BK.ym = BK.months[0];
       renderCal();
-    }).catch(function () { showErr('Could not load dates. Please check your connection.'); });
+    }).catch(function () { bkErr(T[lang].bkNet); });
   }
+
   function renderCal() {
-    var p = S.ym.split('-'), y = +p[0], m = +p[1] - 1;
-    $('calTitle').textContent = new Date(y, m, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    var g = $("calGrid");
+    if (!BK.ym || !BK.months.length) { $("calTitle").textContent = ""; $("calPrev").disabled = true; $("calNext").disabled = true; return; }
+    var p = BK.ym.split("-"), y = +p[0], m = +p[1] - 1;
+    $("calTitle").textContent = new Date(y, m, 1).toLocaleDateString(loc(), { month: "long", year: "numeric" });
     var first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
-    var keys = Object.keys(S.days).sort(), today = keys[0];
-    var g = $('calGrid'); g.innerHTML = '';
-    for (var i = 0; i < first; i++) g.appendChild(document.createElement('span'));
+    var today = Object.keys(BK.days).sort()[0];
+    g.innerHTML = "";
+    for (var i = 0; i < first; i++) g.appendChild(document.createElement("span"));
     for (var d = 1; d <= n; d++) {
-      var ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
-      var b = el('button', 'day', String(d)); b.type = 'button';
-      var free = S.days[ds];
-      if (free === undefined) { b.disabled = true; b.classList.add('off'); }
-      else if (free === 0) { b.disabled = true; b.classList.add('full'); }
-      else { if (ds === S.date) b.classList.add('sel'); (function (x) { b.onclick = function () { pickDate(x); }; })(ds); }
-      if (ds === today) b.classList.add('today');
+      var ds = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      var b = el("button", "day", String(d)); b.type = "button";
+      var free = BK.days[ds];
+      if (free === undefined) { b.disabled = true; b.classList.add("off"); }
+      else if (free === 0) { b.disabled = true; b.classList.add("full"); }
+      else { if (ds === BK.date) b.classList.add("sel"); (function (x) { b.onclick = function () { pickDate(x); }; })(ds); }
+      if (ds === today) b.classList.add("today");
       g.appendChild(b);
     }
-    var idx = S.months.indexOf(S.ym);
-    $('prev').disabled = idx <= 0;
-    $('next').disabled = idx >= S.months.length - 1;
+    var idx = BK.months.indexOf(BK.ym);
+    $("calPrev").disabled = idx <= 0; $("calNext").disabled = idx >= BK.months.length - 1;
   }
-  $('prev').onclick = function () { S.ym = S.months[S.months.indexOf(S.ym) - 1]; renderCal(); };
-  $('next').onclick = function () { S.ym = S.months[S.months.indexOf(S.ym) + 1]; renderCal(); };
 
-  /* ---- 3. times ---- */
   function pickDate(ds) {
-    clearErr();
-    S.date = ds; S.time = null;
-    $('cardInfo').classList.add('hidden');
-    renderCal(); update();
-    loadSlots();
-    $('cardTime').classList.remove('hidden');
-    $('cardTime').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  function loadSlots() {
-    var box = $('times'); box.innerHTML = '<div class="spin">Loading times...</div>';
-    return api('slots', { service: S.svc.key, date: S.date }).then(function (r) {
-      box.innerHTML = '';
-      if (!r.ok) { showErr(r.error); return; }
-      if (!r.slots.length) { box.appendChild(el('p', 'note', 'No times left on this day. Please pick another date.')); return; }
-      var grid = el('div', 'chips');
-      r.slots.forEach(function (t) {
-        var c = el('button', 'chip', t); c.type = 'button';
-        if (t === S.time) c.classList.add('sel');
-        c.onclick = function () { pickTime(t); };
-        grid.appendChild(c);
-      });
-      box.appendChild(grid);
-    }).catch(function () { box.innerHTML = ''; showErr('Could not load times. Please check your connection.'); });
-  }
-  function pickTime(t) {
-    clearErr();
-    S.time = t;
-    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) { c.classList.toggle('sel', c.textContent === t); });
-    $('cardInfo').classList.remove('hidden');
-    update();
-    $('cardInfo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    bkErr("");
+    BK.date = ds; BK.time = null; BK.slots = null;
+    $("bkInfoCard").classList.add("hidden");
+    $("bkTimeCard").classList.remove("hidden");
+    renderCal(); renderTimes(); updateSum();
+    var box = $("bkTimes"); box.innerHTML = ""; box.appendChild(el("div", "spin", T[lang].loading));
+    api("slots", { service: svcNow().key, date: ds }).then(function (r) {
+      if (BK.date !== ds) return;
+      if (!r.ok) { bkErr(r.error); BK.slots = []; renderTimes(); return; }
+      BK.slots = r.slots; renderTimes();
+    }).catch(function () { bkErr(T[lang].bkNet); });
+    $("bkTimeCard").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---- 4. details + submit ---- */
-  function valid() {
-    return S.svc && S.date && S.time && $('name').value.trim() && PHONE_RE.test($('phone').value.trim());
-  }
-  function update() {
-    var s = $('sum'); s.innerHTML = '';
-    if (S.svc) {
-      var parts = [S.svc.name];
-      if (S.date) parts.push(fmtDate(S.date));
-      if (S.time) parts.push(S.time);
-      var b = el('b', '', parts.join(' · '));
-      s.appendChild(b); s.appendChild(document.createTextNode('  ' + S.svc.price + ' THB'));
-    } else { s.textContent = 'Choose a service to begin.'; }
-    $('go').disabled = !valid() || S.busy;
-  }
-  $('name').addEventListener('input', update);
-  $('phone').addEventListener('input', update);
-
-  $('go').onclick = function () {
-    if (!valid() || S.busy) return;
-    clearErr();
-    S.busy = true; $('go').disabled = true; $('go').textContent = 'Booking...';
-    api('book', {
-      service: S.svc.key, date: S.date, time: S.time,
-      name: $('name').value.trim(), phone: $('phone').value.trim(),
-      accessToken: liff.getAccessToken()
-    }).then(function (r) {
-      if (r.ok) return showDone(r.booking);
-      showErr(r.error);
-      if (r.code === 'SLOT_TAKEN') { S.time = null; $('cardInfo').classList.add('hidden'); loadDays(false).then(function () { return loadSlots(); }); }
-    }).catch(function () {
-      showErr('Could not reach the server. Please try again.');
-    }).then(function () {
-      S.busy = false; $('go').textContent = 'Confirm booking'; update();
+  function renderTimes() {
+    var box = $("bkTimes");
+    if (BK.slots === null) return;
+    box.innerHTML = "";
+    if (!BK.slots.length) { box.appendChild(el("p", "", T[lang].bkNoTimes)); return; }
+    var grid = el("div", "chips");
+    BK.slots.forEach(function (t) {
+      var c = el("button", "chip" + (t === BK.time ? " sel" : ""), t); c.type = "button";
+      c.onclick = function () { pickTime(t); };
+      grid.appendChild(c);
     });
-  };
-
-  function showDone(b) {
-    $('main').classList.add('hidden'); $('bar').classList.add('hidden');
-    $('done').classList.remove('hidden');
-    var rows = $('doneRows'); rows.innerHTML = '';
-    [['Service', b.service], ['Date', fmtDate(b.date)], ['Time', b.start + ' - ' + b.end], ['Price', b.price + ' THB'], ['Booking ID', b.id]]
-      .forEach(function (kv) {
-        var r = el('div', 'kv'); r.appendChild(el('span', '', kv[0])); r.appendChild(el('span', '', kv[1])); rows.appendChild(r);
-      });
-    window.scrollTo(0, 0);
+    box.appendChild(grid);
   }
-  $('closeBtn').onclick = function () { if (window.liff && liff.isInClient()) liff.closeWindow(); else window.close(); };
 
-  /* ---- start ---- */
-  function start() {
-    if (!LIFF_ID) { showErr('This page is not configured yet (missing LIFF ID).'); return; }
-    liff.init({ liffId: LIFF_ID }).then(function () {
-      if (!liff.isLoggedIn()) { liff.login(); return; }
-      liff.getProfile().then(function (p) { if (!$('name').value) { $('name').value = p.displayName || ''; update(); } }).catch(function () {});
-      return api('config').then(function (c) {
-        if (!c.ok) { showErr(c.error); return; }
-        document.title = c.shop;
-        $('shop').textContent = c.shop;
-        renderServices(c.services);
-        update();
-      });
-    }).catch(function () { showErr('Could not start. Please reopen this page from the LINE chat.'); });
+  function pickTime(t) {
+    bkErr(""); BK.time = t;
+    renderTimes(); updateSum();
+    $("bkInfoCard").classList.remove("hidden");
+    $("bkInfoCard").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  start();
+
+  function validBk() {
+    var mail = AUTH.user ? AUTH.user.email : $("bkEmail").value.trim();
+    return BK.date && BK.time && $("bkName").value.trim() && PHONE_RE.test($("bkPhone").value.trim()) && EMAIL_RE.test(mail);
+  }
+  function updateSum() {
+    var s = $("bkSum"); s.innerHTML = "";
+    if (BK.date && BK.time) {
+      s.appendChild(el("b", "", pick(svcNow()) + " · " + fmtDay(BK.date) + " · " + BK.time));
+      s.appendChild(document.createTextNode("  " + fmt(svcNow().price) + " THB"));
+    }
+    $("bkGo").disabled = !validBk() || BK.busy;
+  }
+
+  function submitBk() {
+    if (!validBk() || BK.busy) return;
+    bkErr(""); BK.busy = true; $("bkGo").disabled = true; $("bkGo").textContent = T[lang].bkBusy;
+    var svc = svcNow();
+    var payload = { service: svc.key, date: BK.date, time: BK.time, name: $("bkName").value.trim(), phone: $("bkPhone").value.trim(), website: $("bkWeb").value };
+    if (AUTH.token) payload.token = AUTH.token; else payload.email = $("bkEmail").value.trim();
+    api("book", payload).then(function (r) {
+      if (r.ok) { BK.done = r; AC.data = null; if (AUTH.user) { AUTH.user.name = payload.name; AUTH.user.phone = payload.phone; } showDone(); return; }
+      if (r.code === "AUTH") { logout(true); bkErr(T[lang].relogin); return; }
+      bkErr(r.error);
+      if (r.code === "SLOT_TAKEN") {
+        BK.time = null; $("bkInfoCard").classList.add("hidden");
+        return loadDays().then(function () { return pickDate(BK.date); });
+      }
+    }).catch(function () { bkErr(T[lang].bkNet); }).then(function () {
+      BK.busy = false; $("bkGo").textContent = T[lang].bkConfirm; updateSum();
+    });
+  }
+
+  function showDone() {
+    $("bkForm").classList.add("hidden"); $("bkDone").classList.remove("hidden");
+    renderDone();
+    $("bkDone").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function renderDone() {
+    var box = $("bkDone"), r = BK.done;
+    if (!r) return;
+    var b = r.booking; box.innerHTML = "";
+    box.appendChild(el("div", "tick", "\u2713"));
+    var h = el("h3", "", T[lang].bkDoneT); box.appendChild(h);
+    box.appendChild(el("div", "hint", T[lang].bkCodeT));
+    box.appendChild(el("div", "code", b.id));
+    box.appendChild(el("div", "hint", T[lang].bkKeep));
+    [[T[lang].rService, b.service], [T[lang].rDate, fmtDay(b.date)], [T[lang].rTime, b.start + " - " + b.end],
+     [T[lang].rPrice, fmt(b.price) + " THB"], [T[lang].deposit, fmt(b.deposit) + " THB"]].forEach(function (kv) {
+      var row = el("div", "kv"); row.appendChild(el("span", "", kv[0])); row.appendChild(el("span", "", kv[1])); box.appendChild(row);
+    });
+    box.appendChild(el("div", "msg", fill(T[lang].bkNotice, { amt: fmt(b.deposit), pct: DEP_PCT, h: CANCEL_H })));
+    if (r.payment) box.appendChild(el("div", "msg", r.payment));
+    box.appendChild(el("div", "msg", fill(T[lang].bkEmailSent, { e: b.email })));
+    var row2 = el("div", "row");
+    if (AUTH.user) { var my = el("a", "btn wide", T[lang].myBookings.toUpperCase()); my.href = "#/account"; row2.appendChild(my); }
+    else { var li = el("button", "btn wide", T[lang].loginBtn); li.type = "button"; li.onclick = function () { openLogin(function () { location.hash = "#/account"; }, b.email); }; row2.appendChild(li); }
+    var again = el("button", "btn ghost", T[lang].bkAgain); again.type = "button";
+    again.onclick = function () { resetBk(false); }; row2.appendChild(again);
+    box.appendChild(row2);
+  }
+  function resetBk(quiet) {
+    BK.done = null; BK.date = null; BK.time = null; BK.slots = null;
+    ["bkName", "bkPhone", "bkEmail"].forEach(function (k) { $(k).value = ""; });
+    renderAuth();
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden");
+    $("bkDone").classList.add("hidden"); $("bkForm").classList.remove("hidden");
+    bkErr(""); loadDays(); updateSum();
+    if (!quiet) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelBk() {
+    var msg = $("cMsg"); msg.className = "cmsg"; msg.textContent = "";
+    var id = $("cId").value.trim(), ph = $("cPhone").value.trim();
+    if (!id || !ph) return;
+    $("cGo").disabled = true;
+    api("cancel", { id: id, phone: ph }).then(function (r) {
+      msg.className = "cmsg " + (r.ok ? "good" : "bad"); msg.textContent = r.ok ? r.message : r.error;
+      if (r.ok && BK.started) loadDays();
+    }).catch(function () { msg.className = "cmsg bad"; msg.textContent = T[lang].bkNet; })
+      .then(function () { $("cGo").disabled = false; });
+  }
+
+  $("bkSvc").onchange = function () { setSel(+this.value); };
+  $("calPrev").onclick = function () { BK.ym = BK.months[BK.months.indexOf(BK.ym) - 1]; renderCal(); };
+  $("calNext").onclick = function () { BK.ym = BK.months[BK.months.indexOf(BK.ym) + 1]; renderCal(); };
+  ["bkName", "bkPhone", "bkEmail"].forEach(function (k) { $(k).addEventListener("input", updateSum); });
+  $("bkGo").onclick = submitBk;
+  $("cGo").onclick = cancelBk;
+
+  function startBk() {
+    if (BK.started) return;
+    BK.started = true;
+    if (!ok(SHOP.apiUrl)) { bkErr(T[lang].bkNoSetup); return; }
+    loadDays();
+  }
+
+  /* ---------- accounts: login by emailed code ---------- */
+  var AUTH = { token: "", user: null, checking: false };
+  try { var sv = JSON.parse(localStorage.getItem("cc_sess") || "null"); if (sv && sv.token) AUTH.token = sv.token; } catch (e) {}
+  function saveAuth() { try { if (AUTH.token) localStorage.setItem("cc_sess", JSON.stringify({ token: AUTH.token })); else localStorage.removeItem("cc_sess"); } catch (e) {} }
+  function shortMail(e) { var n = String(e).split("@")[0]; return n.length > 12 ? n.slice(0, 11) + "\u2026" : n; }
+  function logout(silent) {
+    var t = AUTH.token; AUTH.token = ""; AUTH.user = null; AC.data = null; saveAuth();
+    if (t && !silent && ok(SHOP.apiUrl)) api("logout", { token: t }).catch(function () {});
+    renderAuth(); refreshPage();
+  }
+  function renderAuth() {
+    var u = AUTH.user, T_ = T[lang];
+    $("acctBtn").textContent = u ? shortMail(u.email) : T_.nLogin;
+    var bar = $("bkAcct"); bar.innerHTML = "";
+    if (u) {
+      bar.appendChild(el("span", "", fill(T_.inBar, { e: u.email })));
+      var w = el("span"); var a = el("a", "linkbtn", T_.myBookings); a.href = "#/account"; w.appendChild(a);
+      var lo = el("button", "linkbtn", T_.logout); lo.type = "button"; lo.onclick = function () { logout(); }; w.appendChild(lo); bar.appendChild(w);
+    } else {
+      bar.appendChild(el("span", "", T_.guestBar));
+      var bt = el("button", "btn", T_.loginBtn); bt.type = "button"; bt.onclick = function () { openLogin(); }; bar.appendChild(bt);
+    }
+    $("bkEmailRow").classList.toggle("hidden", !!u);
+    $("cancelBox").classList.toggle("hidden", !!u);
+    if (u) { if (!$("bkName").value) $("bkName").value = u.name || ""; if (!$("bkPhone").value) $("bkPhone").value = u.phone || ""; }
+    updateSum();
+  }
+  function refreshPage() {
+    var h = location.hash || "";
+    if (/^#\/account/.test(h)) loadAcct(); else if (/^#\/admin/.test(h)) loadAdm(); else if (/^#\/promotion/.test(h)) loadPromo();
+  }
+  function checkSession() {
+    if (!AUTH.token || !ok(SHOP.apiUrl)) return;
+    AUTH.checking = true;
+    api("me", { token: AUTH.token }).then(function (r) {
+      if (r.ok) AUTH.user = r.user; else if (r.code === "AUTH") { AUTH.token = ""; saveAuth(); }
+    }).catch(function () {}).then(function () { AUTH.checking = false; renderAuth(); refreshPage(); });
+  }
+
+  var LG = { step: 1, email: "", after: null, busy: false, cool: 0, timer: null };
+  function lgErr(m) { var e = $("lgErr"); if (!m) { e.classList.add("hidden"); return; } e.textContent = m; e.classList.remove("hidden"); }
+  function renderLogin() {
+    var T_ = T[lang];
+    $("lgP").textContent = LG.step === 1 ? T_.lgP1 : fill(T_.lgP2, { e: LG.email });
+    $("lgS1").classList.toggle("hidden", LG.step !== 1); $("lgS2").classList.toggle("hidden", LG.step !== 2);
+    $("lgSend").textContent = LG.busy ? T_.lgSending : T_.lgSend;
+    $("lgGo").textContent = LG.busy ? T_.lgChecking : T_.lgGo;
+    var rs = $("lgResend"); rs.disabled = LG.cool > 0 || LG.busy;
+    rs.textContent = LG.cool > 0 ? fill(T_.lgResendIn, { s: LG.cool }) : T_.lgResend;
+  }
+  function startCool() {
+    LG.cool = 30; clearInterval(LG.timer);
+    LG.timer = setInterval(function () { LG.cool--; if (LG.cool <= 0) clearInterval(LG.timer); renderLogin(); }, 1000);
+  }
+  function openLogin(after, email) {
+    LG.after = after || null; LG.step = 1; LG.busy = false; lgErr("");
+    $("lgCode").value = ""; if (email) $("lgEmail").value = email;
+    $("loginModal").classList.remove("hidden"); renderLogin();
+    setTimeout(function () { $("lgEmail").focus(); }, 30);
+  }
+  function closeLogin() { $("loginModal").classList.add("hidden"); clearInterval(LG.timer); LG.cool = 0; }
+  function sendCode() {
+    if (LG.busy) return;
+    var e = $("lgEmail").value.trim();
+    if (!EMAIL_RE.test(e)) { lgErr(T[lang].invalidEmail || "Please enter a valid email address."); return; }
+    lgErr(""); LG.busy = true; renderLogin();
+    api("login_start", { email: e, website: $("lgWeb").value }).then(function (r) {
+      if (r.ok) { LG.email = e.toLowerCase(); LG.step = 2; $("lgCode").value = ""; startCool(); setTimeout(function () { $("lgCode").focus(); }, 30); }
+      else lgErr(r.error);
+    }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
+  }
+  function verifyCode() {
+    if (LG.busy) return;
+    var c = $("lgCode").value.replace(/\D/g, "");
+    if (c.length !== 6) { lgErr(T[lang].lgCode); return; }
+    lgErr(""); LG.busy = true; renderLogin();
+    api("login_verify", { email: LG.email, code: c }).then(function (r) {
+      if (r.ok) {
+        AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
+        var cb = LG.after; LG.after = null; if (cb) cb();
+      } else lgErr(r.error);
+    }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
+  }
+  $("acctBtn").onclick = function () { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); if (AUTH.user) location.hash = "#/account"; else openLogin(function () { }); };
+  $("lgClose").onclick = closeLogin;
+  $("loginModal").addEventListener("mousedown", function (e) { if (e.target === this) closeLogin(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("loginModal").classList.contains("hidden")) closeLogin(); });
+  $("lgSend").onclick = sendCode; $("lgGo").onclick = verifyCode;
+  $("lgEmail").addEventListener("keydown", function (e) { if (e.key === "Enter") sendCode(); });
+  $("lgCode").addEventListener("keydown", function (e) { if (e.key === "Enter") verifyCode(); });
+  $("lgResend").onclick = function () { if (LG.cool > 0) return; LG.step = 1; $("lgEmail").value = LG.email; sendCode(); };
+  $("lgBack").onclick = function () { LG.step = 1; lgErr(""); renderLogin(); $("lgEmail").focus(); };
+
+  function twoStep(btn, label, sure, fn) {
+    var armed = false, t;
+    btn.textContent = label;
+    btn.onclick = function () {
+      if (!armed) { armed = true; btn.textContent = sure; t = setTimeout(function () { armed = false; btn.textContent = label; }, 4000); return; }
+      clearTimeout(t); armed = false; btn.disabled = true; fn(btn);
+    };
+  }
+  function statusText(s) { return s === "Confirmed" ? T[lang].stConfirmed : s === "Completed" ? T[lang].stCompleted : s === "Cancelled by shop" ? T[lang].stShop : T[lang].stCancelled; }
+
+  /* ---------- my account ---------- */
+  var AC = { data: null, loading: false, msg: "", err: "" };
+  function loadAcct() {
+    if (!AUTH.user) { renderAcct(); return; }
+    AC.loading = true; renderAcct();
+    Promise.all([api("my", { token: AUTH.token }), api("me", { token: AUTH.token })]).then(function (rs) {
+      var r = rs[0];
+      if (r.ok) { AC.data = r.bookings; AC.err = ""; if (rs[1].ok) AUTH.user = rs[1].user; } else if (r.code === "AUTH") { logout(true); } else AC.err = r.error;
+    }).catch(function () { AC.err = T[lang].bkNet; }).then(function () { AC.loading = false; renderAcct(); });
+  }
+  function bookingItem(b, upcoming) {
+    var T_ = T[lang], row = el("div", "bitem" + (b.status !== "Confirmed" ? " off" : ""));
+    var left = el("div"); var t = el("div", "bt", b.service); if (b.status !== "Confirmed") t.appendChild(el("span", "badge", statusText(b.status)));
+    left.appendChild(t);
+    left.appendChild(el("div", "bs", fmtDay(b.date) + " \u00B7 " + b.start + " - " + b.end + " \u00B7 " + fmt(b.price) + " THB \u00B7 " + b.id));
+    row.appendChild(left);
+    if (upcoming) {
+      if (b.canCancel) {
+        var c = el("button", "btn ghost"); c.type = "button";
+        twoStep(c, T_.acCancel, T_.acSure, function () {
+          api("cancel", { token: AUTH.token, id: b.id }).then(function (r) {
+            if (!r.ok && r.code === "AUTH") { logout(true); return; }
+            AC.msg = r.ok ? r.message : r.error; loadAcct();
+          }).catch(function () { AC.msg = T_.bkNet; renderAcct(); });
+        });
+        row.appendChild(c);
+      } else row.appendChild(el("div", "bs", T_.acLocked));
+    }
+    return row;
+  }
+  function renderAcct() {
+    var box = $("acBody"); if (!box) return;
+    var T_ = T[lang]; box.innerHTML = "";
+    if (!AUTH.user) {
+      var c0 = el("div", "bkc");
+      if (AUTH.checking) c0.appendChild(el("p", "", T_.acLoading));
+      else { c0.appendChild(el("p", "", T_.acLoginP)); var lb = el("button", "btn wide", T_.loginBtn); lb.type = "button"; lb.onclick = function () { openLogin(); }; c0.appendChild(lb); }
+      box.appendChild(c0); return;
+    }
+    if (AC.msg) { box.appendChild(el("div", "notice", AC.msg)); }
+    if (AC.err) box.appendChild(el("div", "err", AC.err));
+    var u = AUTH.user, p = el("div", "bkc"); p.appendChild(el("h4", "", T_.acProfile));
+    p.appendChild(el("div", "bs", u.email)); p.lastChild.style.marginBottom = "14px";
+    var l1 = el("label", "", T_.acName); l1.setAttribute("for", "acName"); p.appendChild(l1);
+    var i1 = el("input"); i1.id = "acName"; i1.maxLength = 60; i1.value = u.name || ""; p.appendChild(i1);
+    var l2 = el("label", "", T_.acPhone); l2.setAttribute("for", "acPhone"); p.appendChild(l2);
+    var i2 = el("input"); i2.id = "acPhone"; i2.type = "tel"; i2.maxLength = 16; i2.value = u.phone || ""; p.appendChild(i2);
+    var sv = el("button", "btn", T_.acSave); sv.type = "button"; p.appendChild(sv);
+    var pm = el("div", "okmsg"); p.appendChild(pm);
+    sv.onclick = function () {
+      var ph = i2.value.trim(); pm.className = "okmsg"; pm.textContent = "";
+      if (ph && !PHONE_RE.test(ph)) { pm.className = "cmsg bad"; pm.textContent = T_.bkPhone; return; }
+      api("profile", { token: AUTH.token, name: i1.value.trim(), phone: ph }).then(function (r) {
+        if (r.ok) { AUTH.user = r.user; pm.textContent = T_.acSaved; renderAuth(); }
+        else if (r.code === "AUTH") logout(true); else { pm.className = "cmsg bad"; pm.textContent = r.error; }
+      }).catch(function () { pm.className = "cmsg bad"; pm.textContent = T_.bkNet; });
+    };
+    box.appendChild(p);
+
+    var up = el("div", "bkc"); up.appendChild(el("h4", "", T_.acUpcoming));
+    if (AC.loading && !AC.data) up.appendChild(el("p", "", T_.acLoading));
+    else if (AC.data && AC.data.upcoming.length) AC.data.upcoming.forEach(function (b) { up.appendChild(bookingItem(b, true)); });
+    else up.appendChild(el("p", "bs", T_.acNone));
+    var nb = el("a", "btn", T_.nBook); nb.href = "#/book"; nb.style.marginTop = "14px"; up.appendChild(nb);
+    box.appendChild(up);
+
+    var pa = el("div", "bkc"); pa.appendChild(el("h4", "", T_.acPast));
+    if (AC.data && AC.data.past.length) AC.data.past.forEach(function (b) { pa.appendChild(bookingItem(b, false)); });
+    else pa.appendChild(el("p", "bs", T_.acNonePast));
+    box.appendChild(pa);
+
+    var cardLink = el("a", "btn wide", T_.acCard); cardLink.href = "#/promotion"; cardLink.style.cssText = "text-align:center;margin-top:4px"; box.appendChild(cardLink);
+    var foot = el("div", "row"); foot.style.cssText = "display:flex;flex-direction:column;gap:10px;margin-top:18px";
+    if (u.admin) { var ad = el("a", "btn wide", T_.acAdmin); ad.href = "#/admin"; ad.style.textAlign = "center"; foot.appendChild(ad); }
+    var lo = el("button", "btn ghost wide", T_.logout.toUpperCase()); lo.type = "button"; lo.onclick = function () { logout(); location.hash = "#home"; }; foot.appendChild(lo);
+    box.appendChild(foot);
+  }
+
+  /* ---------- promotion: the stamp card ---------- */
+  var PR = { animate: false, loading: false };
+  function loadPromo() {
+    if (!AUTH.user) { renderPromo(); if (!AUTH.checking && !AUTH.token) openLogin(); return; }
+    PR.loading = true; PR.animate = true; renderPromo();
+    api("me", { token: AUTH.token }).then(function (r) {
+      if (r.ok) AUTH.user = r.user; else if (r.code === "AUTH") logout(true);
+    }).catch(function () {}).then(function () { PR.loading = false; renderPromo(); });
+  }
+  function xMark() {
+    var w = document.createElement("span");
+    w.innerHTML = '<svg class="pc-x" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 8L32 32"/><path d="M32 8L8 32"/></svg>';
+    return w.firstChild;
+  }
+  function renderPromo() {
+    var box = $("prBody"); if (!box) return;
+    var T_ = T[lang]; box.innerHTML = "";
+    if (!AUTH.user) {
+      var c0 = el("div", "bkc");
+      if (AUTH.checking) c0.appendChild(el("p", "", T_.acLoading));
+      else { c0.appendChild(el("p", "", T_.prLogin)); var lb = el("button", "btn wide", T_.loginBtn); lb.type = "button"; lb.onclick = function () { openLogin(); }; c0.appendChild(lb); }
+      box.appendChild(c0); return;
+    }
+    if (PR.loading) { box.appendChild(el("p", "", T_.acLoading)); return; }
+    var ly = AUTH.user.loyalty || { target: 10, position: 0, card: 1, nextDiscount: 0, discounts: [{ at: 5, percent: 40 }, { at: 10, percent: 60 }] };
+    var disc = {}; (ly.discounts || []).forEach(function (d) { disc[d.at] = d.percent; });
+    box.appendChild(el("p", "lead", T_.prLead));
+    var wrap = el("div", "pwrap"), card = el("div", "pcard"); card.id = "pcard";
+    card.appendChild(el("div", "pc-title", "CHERNGLAY NEVER SAY CUT"));
+    card.appendChild(el("div", "pc-line"));
+    var grid = el("div", "pc-grid");
+    for (var i = 1; i <= ly.target; i++) {
+      var bx = el("div", "pc-box"); bx.style.setProperty("--i", String(i - 1));
+      if (disc[i]) { var off = el("div", "pc-off", disc[i] + "%"); off.appendChild(el("small", "", "OFF")); bx.appendChild(off); }
+      if (i <= ly.position) bx.appendChild(xMark());
+      grid.appendChild(bx);
+    }
+    card.appendChild(grid);
+    card.appendChild(el("div", "pc-foot", "CHERNGTALAY BARBERSHOP"));
+    if (PR.animate) { card.classList.add("spin", "go"); PR.animate = false; }
+    card.onclick = function () { card.classList.remove("spin", "go"); void card.offsetWidth; card.classList.add("spin", "go"); };
+    wrap.appendChild(card); box.appendChild(wrap);
+    var info = el("div", "pinfo");
+    info.appendChild(el("div", "", fill(T_.prCard, { c: ly.card }) + " \u00B7 " + fill(T_.prStamps, { n: ly.position, t: ly.target })));
+    info.appendChild(el("div", "bs", T_.prShow)); info.appendChild(el("div", "bs", T_.prTap));
+    box.appendChild(info);
+  }
+
+  /* ---------- shop admin ---------- */
+  var AD = { date: null, counts: {}, day: null, cfg: null, err: "", msg: "", loading: false };
+  function bkkToday() { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" }); }
+  function addDays(ds, n) { var d = new Date(ds + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function admCall(action, data) {
+    return api(action, Object.assign({ token: AUTH.token }, data || {})).then(function (r) { if (!r.ok && r.code === "AUTH") logout(true); return r; });
+  }
+  function loadAdm() {
+    if (!(AUTH.user && AUTH.user.admin)) { renderAdm(); return; }
+    if (!AD.date) AD.date = bkkToday();
+    AD.loading = true; renderAdm();
+    Promise.all([admCall("admin_days"), admCall("admin_day", { date: AD.date }), AD.cfg ? Promise.resolve(AD.cfg) : api("config")]).then(function (rs) {
+      if (!rs[0].ok || !rs[1].ok) AD.err = rs[0].error || rs[1].error || "";
+      else { AD.err = ""; AD.counts = rs[0].counts; AD.day = rs[1]; }
+      if (rs[2] && rs[2].ok) AD.cfg = rs[2];
+    }).catch(function () { AD.err = T[lang].bkNet; }).then(function () { AD.loading = false; renderAdm(); });
+  }
+  function admDo(promise, okMsg, promoOn) {
+    promise.then(function (r) { AD.msg = r.ok ? (typeof okMsg === "function" ? okMsg(r) : okMsg) : r.error; AD.msgBad = !r.ok; AD.promo = !!(promoOn && r.ok && r.discount); })
+      .catch(function () { AD.msg = T[lang].bkNet; AD.msgBad = true; }).then(loadAdm);
+  }
+  function timeOpts(sel, blank, cfg, endIncl) {
+    sel.innerHTML = ""; var o = document.createElement("option"); o.value = ""; o.textContent = blank; sel.appendChild(o);
+    var open = cfg ? cfg.open : "10:00", close = cfg ? cfg.close : "21:00";
+    var m = +open.split(":")[0] * 60 + +open.split(":")[1], e = +close.split(":")[0] * 60 + +close.split(":")[1];
+    for (; m <= e; m += 30) {
+      var t = String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+      o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o);
+    }
+  }
+  function renderAdm() {
+    var box = $("adBody"); if (!box) return;
+    var T_ = T[lang]; box.innerHTML = "";
+    if (!AUTH.user) {
+      var c0 = el("div", "bkc");
+      if (AUTH.checking) c0.appendChild(el("p", "", T_.acLoading));
+      else { c0.appendChild(el("p", "", T_.acLoginP)); var lb = el("button", "btn wide", T_.loginBtn); lb.type = "button"; lb.onclick = function () { openLogin(); }; c0.appendChild(lb); }
+      box.appendChild(c0); return;
+    }
+    if (!AUTH.user.admin) { box.appendChild(el("div", "err", T_.adNot)); return; }
+    if (AD.err) box.appendChild(el("div", "err", AD.err));
+    if (AD.msg) { var m = el("div", AD.msgBad ? "err" : "notice" + (AD.promo ? " promo" : ""), AD.msg); box.appendChild(m); }
+    var today = bkkToday(), date = AD.date || today;
+
+    var strip = el("div", "bkc"); strip.appendChild(el("h4", "", T_.adNext));
+    var ds = el("div", "daystrip");
+    for (var i = 0; i < 14; i++) {
+      (function (d) {
+        var dt = new Date(d + "T12:00:00");
+        var b = el("button", "daychip" + (d === date ? " sel" : "")); b.type = "button";
+        b.appendChild(el("small", "", dt.toLocaleDateString(loc(), { weekday: "short" })));
+        b.appendChild(document.createTextNode(String(dt.getDate())));
+        b.appendChild(el("b", "", AD.counts[d] ? String(AD.counts[d]) : ""));
+        b.onclick = function () { AD.date = d; AD.msg = ""; loadAdm(); };
+        ds.appendChild(b);
+      })(addDays(today, i));
+    }
+    strip.appendChild(ds); box.appendChild(strip);
+
+    var day = el("div", "bkc");
+    var nav = el("div", "adnav");
+    var pv = el("button", "", "\u2039"); pv.type = "button"; pv.onclick = function () { AD.date = addDays(date, -1); AD.msg = ""; loadAdm(); };
+    var di = el("input"); di.type = "date"; di.value = date; di.onchange = function () { if (this.value) { AD.date = this.value; AD.msg = ""; loadAdm(); } };
+    var nx = el("button", "", "\u203A"); nx.type = "button"; nx.onclick = function () { AD.date = addDays(date, 1); AD.msg = ""; loadAdm(); };
+    var td = el("button", "", T_.adToday); td.type = "button"; td.onclick = function () { AD.date = today; AD.msg = ""; loadAdm(); };
+    [pv, di, nx, td].forEach(function (x) { nav.appendChild(x); }); day.appendChild(nav);
+    var list = (AD.day && AD.day.date === date) ? AD.day : null;
+    var confirmed = list ? list.bookings.filter(function (b) { return b.status === "Confirmed"; }).length : 0;
+    day.appendChild(el("h4", "", T_.adBookings + " \u00B7 " + fmtDay(date) + (list ? " \u00B7 " + confirmed : "")));
+    if (AD.loading && !list) day.appendChild(el("p", "", T_.acLoading));
+    else if (list && list.bookings.length) list.bookings.forEach(function (b) {
+      var row = el("div", "bitem" + (b.status !== "Confirmed" ? " off" : ""));
+      var left = el("div"); var t = el("div", "bt", b.start + " - " + b.end + "  " + b.service);
+      if (b.status !== "Confirmed") t.appendChild(el("span", "badge", statusText(b.status)));
+      if (b.member) t.appendChild(el("span", "badge", "member"));
+      left.appendChild(t);
+      var s1 = el("div", "bs"); s1.appendChild(document.createTextNode(b.name + " \u00B7 "));
+      var ph = el("a", "", b.phone); ph.href = "tel:" + b.phone.replace(/[^\d+]/g, ""); s1.appendChild(ph);
+      if (b.email) { s1.appendChild(document.createTextNode(" \u00B7 ")); var em = el("a", "", b.email); em.href = "mailto:" + b.email; s1.appendChild(em); }
+      left.appendChild(s1);
+      left.appendChild(el("div", "bs", fmt(b.price) + " THB \u00B7 " + T_.deposit2 + " " + fmt(b.deposit) + " THB \u00B7 " + b.id));
+      var li = b.loyalty || { position: 0, target: 10, nextDiscount: 0 }, sl = el("div", "bs", T_.stampsLbl + ": " + li.position + " / " + li.target);
+      if (li.nextDiscount && b.status === "Confirmed") sl.appendChild(el("span", "badge", fill(T_.adNextOff, { p: li.nextDiscount })));
+      left.appendChild(sl);
+      row.appendChild(left);
+      var acts = el("div", "bact");
+      function doneMsg(r) { return r.discount ? fill(T_.adDiscountMsg, { name: r.name, p: r.discount, n: r.position, t: r.target }) : fill(T_.adDoneMsg, { n: r.position, t: r.target }); }
+      function undoMsg(r) { return fill(T_.adUndone, { n: r.position, t: r.target }); }
+      if (b.status === "Confirmed") {
+        var dn = el("button", "btn"); dn.type = "button";
+        twoStep(dn, T_.dn, T_.acSure, function () { admDo(admCall("admin_done", { id: b.id }), doneMsg, true); });
+        acts.appendChild(dn);
+        var c = el("button", "btn ghost"); c.type = "button";
+        twoStep(c, T_.acCancel, T_.acSure, function () { admDo(admCall("admin_cancel", { id: b.id }), T_.adCancelled); });
+        acts.appendChild(c);
+      } else if (b.status === "Completed") {
+        var un = el("button", "btn ghost"); un.type = "button";
+        twoStep(un, T_.undo, T_.acSure, function () { admDo(admCall("admin_undo", { id: b.id }), undoMsg); });
+        acts.appendChild(un);
+      }
+      row.appendChild(acts);
+      day.appendChild(row);
+    }); else day.appendChild(el("p", "bs", T_.adNoBookings));
+    box.appendChild(day);
+
+    var cl = el("div", "bkc"); cl.appendChild(el("h4", "", T_.adClosures));
+    if (list && list.closures.length) list.closures.forEach(function (c) {
+      var row = el("div", "bitem");
+      var nOff = c.barbers, all = !AD.cfg || nOff >= AD.cfg.barbers;
+      row.appendChild(el("div", "bt", c.from + " - " + c.to + " \u00B7 " + (all ? T_.adAll : fill(T_.adOneOff, { n: nOff })) + (c.note ? " \u00B7 " + c.note : "")));
+      var ro = el("button", "btn ghost"); ro.type = "button"; ro.textContent = T_.adReopen;
+      ro.onclick = function () { ro.disabled = true; admDo(admCall("admin_open", { date: date, from: c.from, to: c.to }), T_.adOpened); };
+      row.appendChild(ro); cl.appendChild(row);
+    }); else cl.appendChild(el("p", "bs", T_.adNoClosures));
+    cl.appendChild(el("h4", "", T_.adCloseT)); cl.lastChild.style.marginTop = "20px";
+    var f = el("div", "adform");
+    var lf = el("label", "", T_.adFrom), sf = el("select"); timeOpts(sf, T_.adOpenTime, AD.cfg);
+    var lt = el("label", "", T_.adTo), st = el("select"); timeOpts(st, T_.adCloseTime, AD.cfg);
+    var lb2 = el("label", "", T_.adBarbers), sb = el("select");
+    var B = AD.cfg ? AD.cfg.barbers : 2;
+    for (var k = B; k >= 1; k--) { var o = document.createElement("option"); o.value = k; o.textContent = k === B ? T_.adAll : fill(T_.adOneOff, { n: k }); sb.appendChild(o); }
+    var ln = el("label", "", T_.adNote), nt = el("input"); nt.maxLength = 100;
+    var wa = el("div"), wb = el("div"), wc = el("div"), wd = el("div");
+    wa.appendChild(lf); wa.appendChild(sf); wb.appendChild(lt); wb.appendChild(st);
+    wc.appendChild(lb2); wc.appendChild(sb); wd.appendChild(ln); wd.appendChild(nt);
+    wc.className = "full"; wd.className = "full";
+    [wa, wb, wc, wd].forEach(function (x) { f.appendChild(x); });
+    cl.appendChild(f);
+    cl.appendChild(el("div", "bs", T_.adWhole)); cl.lastChild.style.marginBottom = "12px";
+    var go = el("button", "btn", T_.adCloseGo); go.type = "button";
+    go.onclick = function () {
+      go.disabled = true;
+      admDo(admCall("admin_close", { date: date, from: sf.value, to: st.value, barbers: +sb.value, note: nt.value }),
+        function (r) { return r.clash ? fill(T_.adClash, { n: r.clash }) : T_.adClosed; });
+    };
+    cl.appendChild(go); box.appendChild(cl);
+  }
+
+  /* pages: landing, #/book[?service=KEY], #/account, #/admin */
+  var booted = false;
+  function route() {
+    var h = location.hash || "", m = h.match(/^#\/book(?:\?service=([\w-]+))?/);
+    var page = m ? "book" : /^#\/account/.test(h) ? "account" : /^#\/admin/.test(h) ? "admin" : /^#\/promotion/.test(h) ? "promo" : "";
+    var land = $("landing"), wasHidden = land.classList.contains("hidden");
+    ["book", "account", "admin", "promo"].forEach(function (p) { $(p + "Page").classList.toggle("hidden", p !== page); });
+    document.body.classList.toggle("on-book", !!page);
+    if (page) {
+      land.classList.add("hidden");
+      if (page === "book") {
+        if (m[1]) { for (var i = 0; i < SHOP.services.length; i++) if (SHOP.services[i].key === m[1]) { setSel(i); break; } }
+        if (BK.done) resetBk(true);
+        startBk();
+        document.title = T[lang].bookT + " - " + SHOP.name;
+      } else if (page === "account") { document.title = T[lang].acT + " - " + SHOP.name; loadAcct(); }
+      else if (page === "promo") { document.title = T[lang].prT + " - " + SHOP.name; loadPromo(); }
+      else { document.title = T[lang].adT + " - " + SHOP.name; loadAdm(); }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      land.classList.remove("hidden");
+      document.title = SHOP.name + " Barbershop";
+      var t = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+      var how = (wasHidden || !booted) ? "instant" : "smooth";
+      if (t) t.scrollIntoView({ behavior: how, block: "start" }); else window.scrollTo({ top: 0, behavior: how });
+    }
+    onScroll();
+  }
+  window.addEventListener("hashchange", route);
+
+  render(); route(); booted = true; checkSession();
 })();
 </script>
 </body>
