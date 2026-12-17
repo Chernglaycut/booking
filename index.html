@@ -304,6 +304,8 @@
   .linkbtn { background: none; border: 0; color: var(--gold-2); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 10px 0 0; display: block; }
   #lgG { display: flex; justify-content: center; min-height: 44px; margin: 4px 0 2px; }
   .or { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; margin: 14px 0 6px; }
+  .chk { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .chk input { width: 18px; height: 18px; margin: 0; accent-color: #c9ccd6; }
   .linkbtn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
   .acctbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #3a3833; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; color: #cfcbc2; }
   .acctbar .linkbtn { padding: 0; display: inline; margin-left: 14px; }
@@ -577,6 +579,7 @@
       <div id="lgGWrap" class="hidden"><div id="lgG"></div><div class="or" data-i="lgOr">or use an email code</div></div>
       <label for="lgEmail" data-i="bkEmail">Email</label>
       <input id="lgEmail" type="email" autocomplete="email" maxlength="100">
+      <label class="chk" for="lgRem"><input type="checkbox" id="lgRem" checked> <span data-i="lgRem">Keep me logged in on this device</span></label>
       <button class="btn wide" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
     </div>
     <div id="lgS2" class="hidden">
@@ -2984,7 +2987,7 @@ Object.assign(T.en, {
   bkOpt: "(we email your confirmation and reminders)",
   bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
   backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
-  lgOr: "or use an email code", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgOr: "or use an email code", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
   lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
   lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
   guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
@@ -3012,7 +3015,7 @@ Object.assign(T.th, {
   bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
   bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
   backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
-  lgOr: "หรือรับรหัสทางอีเมล", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
+  lgOr: "หรือรับรหัสทางอีเมล", lgRem: "จำการล็อกอินไว้ในเครื่องนี้", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
   lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
   lgResend: "ส่งรหัสใหม่", lgResendIn: "ส่งรหัสใหม่ได้ใน {s} วินาที", lgSending: "กำลังส่ง...", lgChecking: "กำลังตรวจสอบ...",
   guestBar: "กำลังจองแบบแขก ล็อกอินเพื่อบันทึกข้อมูลและจัดการคิวของคุณ", loginBtn: "ล็อกอิน",
@@ -3351,9 +3354,19 @@ Object.assign(T.th, {
   }
 
   /* ---------- accounts: login by emailed code ---------- */
-  var AUTH = { token: "", user: null, checking: false };
-  try { var sv = JSON.parse(localStorage.getItem("cc_sess") || "null"); if (sv && sv.token) AUTH.token = sv.token; } catch (e) {}
-  function saveAuth() { try { if (AUTH.token) localStorage.setItem("cc_sess", JSON.stringify({ token: AUTH.token })); else localStorage.removeItem("cc_sess"); } catch (e) {} }
+  var AUTH = { token: "", user: null, checking: false, keep: true };
+  try {
+    var sv = JSON.parse(localStorage.getItem("cc_sess") || "null");
+    if (sv && sv.token) AUTH.token = sv.token;
+    else { sv = JSON.parse(sessionStorage.getItem("cc_sess") || "null"); if (sv && sv.token) { AUTH.token = sv.token; AUTH.keep = false; } }
+  } catch (e) {}
+  /* "keep me logged in" = stored on this device until it expires; otherwise only until the tab is closed */
+  function saveAuth() {
+    try {
+      localStorage.removeItem("cc_sess"); sessionStorage.removeItem("cc_sess");
+      if (AUTH.token) (AUTH.keep ? localStorage : sessionStorage).setItem("cc_sess", JSON.stringify({ token: AUTH.token }));
+    } catch (e) {}
+  }
   function shortMail(e) { var n = String(e).split("@")[0]; return n.length > 12 ? n.slice(0, 11) + "\u2026" : n; }
   function logout(silent) {
     var t = AUTH.token; AUTH.token = ""; AUTH.user = null; AC.data = null; saveAuth();
@@ -3389,7 +3402,7 @@ Object.assign(T.th, {
     }).catch(function () {}).then(function () { AUTH.checking = false; renderAuth(); refreshPage(); });
   }
 
-  var LG = { step: 1, email: "", after: null, busy: false, cool: 0, timer: null };
+  var LG = { step: 1, email: "", after: null, busy: false, cool: 0, timer: null, keep: true };
   function lgErr(m) { var e = $("lgErr"); if (!m) { e.classList.add("hidden"); return; } e.textContent = m; e.classList.remove("hidden"); }
   function renderLogin() {
     var T_ = T[lang];
@@ -3415,6 +3428,7 @@ Object.assign(T.th, {
     if (LG.busy) return;
     var e = $("lgEmail").value.trim();
     if (!EMAIL_RE.test(e)) { lgErr(T[lang].invalidEmail || "Please enter a valid email address."); return; }
+    LG.keep = $("lgRem").checked;
     lgErr(""); LG.busy = true; renderLogin();
     api("login_start", { email: e }).then(function (r) {
       if (r.ok) { LG.email = e.toLowerCase(); LG.step = 2; $("lgCode").value = ""; startCool(); setTimeout(function () { $("lgCode").focus(); }, 30); }
@@ -3422,7 +3436,7 @@ Object.assign(T.th, {
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
   function loginDone(r) {
-    AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
+    AUTH.keep = LG.keep !== false; AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
     var cb = LG.after; LG.after = null; if (cb) cb();
   }
   /* Sign in with Google (only when the owner has set GOOGLE_CLIENT_ID) */
@@ -3448,7 +3462,7 @@ Object.assign(T.th, {
   function onGoogle(resp) {
     if (LG.busy || !resp || !resp.credential) return;
     lgErr(""); LG.busy = true; renderLogin();
-    api("login_google", { credential: resp.credential }).then(function (r) {
+    api("login_google", { credential: resp.credential, remember: (LG.keep = $("lgRem").checked) }).then(function (r) {
       if (r.ok) loginDone(r); else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
@@ -3457,7 +3471,7 @@ Object.assign(T.th, {
     var c = $("lgCode").value.replace(/\D/g, "");
     if (c.length !== 6) { lgErr(T[lang].lgCode); return; }
     lgErr(""); LG.busy = true; renderLogin();
-    api("login_verify", { email: LG.email, code: c }).then(function (r) {
+    api("login_verify", { email: LG.email, code: c, remember: LG.keep }).then(function (r) {
       if (r.ok) loginDone(r); else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
