@@ -429,6 +429,12 @@
 #bookPage .day.sel, #bookPage .day.sel:hover:not(:disabled) { background: #f2f2f3; color: #111; }
 #bkGate .gtitle { text-transform: none; letter-spacing: 0; }
 #bookPage .cancelbox { border-radius: 12px; }
+.ptile { display: flex; justify-content: space-between; align-items: center; gap: 18px; border: 1px solid #2a2a2d; background: #161617; border-radius: 16px; padding: 26px; margin-bottom: 14px; max-width: 640px; color: var(--ink); }
+.ptile:hover { border-color: #8b8b90; }
+.ptile b { display: block; font-size: 20px; margin-bottom: 6px; }
+.ptile span { color: #a5a5aa; font-size: 14px; line-height: 1.5; }
+.ptile em { font-style: normal; font-size: 12px; letter-spacing: .16em; white-space: nowrap; color: #d6d6d9; }
+.pnone { color: #8b8b90; font-size: 14px; max-width: 640px; }
 </style>
 </head>
 <body>
@@ -623,8 +629,8 @@
 <main id="promoPage" class="hidden">
   <section class="alt bookpage">
     <div class="wrap">
-      <a class="back" href="#home" data-i="backHome">&larr; Back to home</a>
-      <div class="title"><h2 data-i="prT">Promotion</h2><div class="bar"></div></div>
+      <a class="back" id="prBack" href="#home">&larr; Back to home</a>
+      <div class="title"><h2 id="prH">Promotion</h2><div class="bar"></div></div>
       <div class="promo" id="prBody" style="margin-top:30px"></div>
     </div>
   </section>
@@ -3076,7 +3082,7 @@ Object.assign(T.en, {
   adClosed: "Closed.", adClash: "Closed. {n} existing booking(s) in that time were NOT cancelled. Cancel them above if needed.", adOpened: "Reopened.",
   adCancelled: "Booking cancelled. The customer was emailed.", deposit2: "Deposit",
   stCompleted: "Completed", stampsLbl: "Card",
-  nPromo: "Promotion", prT: "Promotion", prLead: "Your stamp card. Every finished cut gets a cross. 5th cut: 40% OFF. 10th cut: 60% OFF.", prLogin: "Log in to see your stamp card.", prCard: "Card {c}", prStamps: "{n} of {t} boxes ticked", prNext: "Your next cut: {p}% OFF", prShow: "Show this card to your barber.", prTap: "Tap the card to play the animation again.", acCard: "VIEW MY STAMP CARD",
+  nPromo: "Promotion", prLoyT: "Loyalty card", prLoyD: "Collect a cross after every cut. 5th cut: 40% OFF, 10th cut: 60% OFF.", prAll: "All promotions", prOpen: "OPEN", prNone: "More promotions are coming soon.", prT: "Promotion", prLead: "Your stamp card. Every finished cut gets a cross. 5th cut: 40% OFF. 10th cut: 60% OFF.", prLogin: "Log in to see your stamp card.", prCard: "Card {c}", prStamps: "{n} of {t} boxes ticked", prNext: "Your next cut: {p}% OFF", prShow: "Show this card to your barber.", prTap: "Tap the card to play the animation again.", acCard: "VIEW MY STAMP CARD",
     cdT: "Customer card", cdBack: "\u2190 Shop admin", cdFind: "Find a customer", cdFindP: "Search by email, name or phone", cdOpen: "OPEN CARD", cdBtn: "CARD",
   cdTick: "TICK BOX {n}", cdTickOff: "TICK BOX {n} - {p}% OFF", cdFull: "The card is full.", cdNew: "START A NEW CARD", cdHint: "Tap any box to tick it, or tap a ticked box to take the tick off.",
   cdGive: "{name}: give {p}% OFF today! (box {n} of {t})", cdTicked: "Box {n} ticked.", cdUnticked: "Box {n} removed.", cdNewDone: "A new card was started.", cdNoHit: "No customer found.",
@@ -3104,7 +3110,7 @@ Object.assign(T.th, {
   adClosed: "ปิดคิวแล้ว", adClash: "ปิดคิวแล้ว แต่มี {n} คิวในช่วงนั้นที่ยังไม่ถูกยกเลิก ยกเลิกด้านบนได้ถ้าต้องการ", adOpened: "เปิดคืนแล้ว",
   adCancelled: "ยกเลิกคิวแล้ว และส่งอีเมลแจ้งลูกค้าแล้ว", deposit2: "มัดจำ",
   stCompleted: "ตัดเสร็จแล้ว", stampsLbl: "บัตร",
-  nPromo: "โปรโมชั่น", prT: "โปรโมชั่น", prLead: "บัตรสะสมของคุณ ตัดเสร็จทุกครั้งจะได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prLogin: "ล็อกอินเพื่อดูบัตรสะสมของคุณ", prCard: "บัตรใบที่ {c}", prStamps: "ประทับแล้ว {n} จาก {t} ช่อง", prNext: "ครั้งหน้าลด {p}%", prShow: "แสดงบัตรนี้กับช่างได้เลย", prTap: "แตะที่บัตรเพื่อดูแอนิเมชันอีกครั้ง", acCard: "ดูบัตรสะสมของฉัน",
+  nPromo: "โปรโมชั่น", prLoyT: "บัตรสะสม", prLoyD: "ตัดครบทุกครั้งได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prAll: "โปรโมชั่นทั้งหมด", prOpen: "ดู", prNone: "เร็วๆ นี้จะมีโปรโมชั่นใหม่", prT: "โปรโมชั่น", prLead: "บัตรสะสมของคุณ ตัดเสร็จทุกครั้งจะได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prLogin: "ล็อกอินเพื่อดูบัตรสะสมของคุณ", prCard: "บัตรใบที่ {c}", prStamps: "ประทับแล้ว {n} จาก {t} ช่อง", prNext: "ครั้งหน้าลด {p}%", prShow: "แสดงบัตรนี้กับช่างได้เลย", prTap: "แตะที่บัตรเพื่อดูแอนิเมชันอีกครั้ง", acCard: "ดูบัตรสะสมของฉัน",
     cdT: "บัตรลูกค้า", cdBack: "\u2190 หน้าแอดมินร้าน", cdFind: "ค้นหาลูกค้า", cdFindP: "ค้นหาด้วยอีเมล ชื่อ หรือเบอร์โทร", cdOpen: "เปิดบัตร", cdBtn: "บัตร",
   cdTick: "ติ๊กช่อง {n}", cdTickOff: "ติ๊กช่อง {n} - ลด {p}%", cdFull: "บัตรเต็มแล้ว", cdNew: "เริ่มบัตรใบใหม่", cdHint: "แตะช่องไหนก็ได้เพื่อติ๊ก หรือแตะช่องที่ติ๊กแล้วเพื่อเอาออก",
   cdGive: "{name}: ลดราคา {p}% วันนี้! (ช่องที่ {n} จาก {t})", cdTicked: "ติ๊กช่อง {n} แล้ว", cdUnticked: "เอาช่อง {n} ออกแล้ว", cdNewDone: "เริ่มบัตรใบใหม่แล้ว", cdNoHit: "ไม่พบลูกค้า",
@@ -3700,7 +3706,7 @@ Object.assign(T.th, {
     else pa.appendChild(el("p", "bs", T_.acNonePast));
     box.appendChild(pa);
 
-    var cardLink = el("a", "btn wide", T_.acCard); cardLink.href = "#/promotion"; cardLink.style.cssText = "text-align:center;margin-top:4px"; box.appendChild(cardLink);
+    var cardLink = el("a", "btn wide", T_.acCard); cardLink.href = "#/promotion/loyalty"; cardLink.style.cssText = "text-align:center;margin-top:4px"; box.appendChild(cardLink);
     var foot = el("div", "row"); foot.style.cssText = "display:flex;flex-direction:column;gap:10px;margin-top:18px";
     if (u.admin) { var ad = el("a", "btn wide", T_.acAdmin); ad.href = "#/admin"; ad.style.textAlign = "center"; foot.appendChild(ad); }
     var lo = el("button", "btn ghost wide", T_.logout.toUpperCase()); lo.type = "button"; lo.onclick = function () { logout(); location.hash = "#home"; }; foot.appendChild(lo);
@@ -3709,7 +3715,11 @@ Object.assign(T.th, {
 
   /* ---------- promotion: the stamp card ---------- */
   var PR = { animate: false, loading: false };
+  /* the promotion list: add a line here for every new promotion (its page is a route of its own) */
+  var PROMOS = [{ key: "loyalty", t: "prLoyT", d: "prLoyD", href: "#/promotion/loyalty" }];
+  function promoView() { return /^#\/promotion\/loyalty/.test(location.hash) ? "loyalty" : "hub"; }
   function loadPromo() {
+    if (promoView() === "hub") { renderPromo(); return; }
     if (!AUTH.user) { renderPromo(); if (!AUTH.checking && !AUTH.token) openLogin(); return; }
     PR.loading = true; PR.animate = true; renderPromo();
     api("me", { token: AUTH.token }).then(function (r) {
@@ -3751,6 +3761,17 @@ Object.assign(T.th, {
   function renderPromo() {
     var box = $("prBody"); if (!box) return;
     var T_ = T[lang]; box.innerHTML = "";
+    var view = promoView(), pb = $("prBack");
+    pb.href = view === "hub" ? "#home" : "#/promotion"; pb.innerHTML = "&larr; " + (view === "hub" ? T_.backHome.replace(/^\u2190 ?/, "") : T_.prAll);
+    $("prH").textContent = view === "hub" ? T_.prT : T_.prLoyT;
+    if (view === "hub") {
+      PROMOS.forEach(function (x) {
+        var a = el("a", "ptile"); a.href = x.href;
+        var L = el("div", ""); L.appendChild(el("b", "", T_[x.t])); L.appendChild(el("span", "", T_[x.d])); a.appendChild(L);
+        a.appendChild(el("em", "", T_.prOpen + " \u203A")); box.appendChild(a);
+      });
+      box.appendChild(el("p", "pnone", T_.prNone)); return;
+    }
     if (!AUTH.user) {
       var c0 = el("div", "bkc");
       if (AUTH.checking) c0.appendChild(el("p", "", T_.acLoading));
