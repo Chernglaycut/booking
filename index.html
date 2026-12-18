@@ -446,7 +446,7 @@
     <nav id="nav">
       <a class="l" href="#about" data-i="nAbout">About</a>
       <a class="l" href="#book" data-i="nServices">Book</a>
-      <a class="l" href="#/promotion" data-i="nPromo">Promotion</a>
+      <a class="l" href="#promotion" data-i="nPromo">Promotion</a>
       <a class="l" href="#location" data-i="nLocation">Location</a>
       <a class="l" href="#reviews" data-i="nReviews">Reviews</a>
       <a class="l" href="#faq" data-i="nFaq">FAQ</a>
@@ -492,6 +492,13 @@
         <a class="btn wide" id="svcBook" href="#/book" data-i="bookThis">BOOK THIS SERVICE</a>
       </div>
       <p class="note" data-i="priceNote">Prices in Thai baht. Time is the length of your appointment.</p>
+    </div>
+  </section>
+
+  <section id="promotion">
+    <div class="wrap">
+      <div class="title"><h2 data-i="prT">Promotion</h2><div class="bar"></div></div>
+      <div id="promoList"></div>
     </div>
   </section>
 
@@ -3159,7 +3166,7 @@ Object.assign(T.th, {
     $("locAddr").textContent = pick(SHOP.address);
     $("locHours").textContent = pick(SHOP.hours);
 
-    renderSvc(); renderBk(); renderDone(); renderAuth(); renderAcct(); renderAdm(); renderPromo(); renderCard(); renderLogin();
+    renderSvc(); renderBk(); renderDone(); renderAuth(); renderAcct(); renderAdm(); renderPromo(); renderPromoList(); renderCard(); renderLogin();
 
     var rl = $("reviewList"); rl.innerHTML = "";
     if (SHOP.reviews.length) {
@@ -3717,9 +3724,16 @@ Object.assign(T.th, {
   var PR = { animate: false, loading: false };
   /* the promotion list: add a line here for every new promotion (its page is a route of its own) */
   var PROMOS = [{ key: "loyalty", t: "prLoyT", d: "prLoyD", href: "#/promotion/loyalty" }];
-  function promoView() { return /^#\/promotion\/loyalty/.test(location.hash) ? "loyalty" : "hub"; }
+  function renderPromoList() {
+    var box = $("promoList"); if (!box) return; box.innerHTML = ""; var T_ = T[lang];
+    PROMOS.forEach(function (x) {
+      var a = el("a", "ptile"); a.href = x.href;
+      var L = el("div", ""); L.appendChild(el("b", "", T_[x.t])); L.appendChild(el("span", "", T_[x.d])); a.appendChild(L);
+      a.appendChild(el("em", "", T_.prOpen + " \u203A")); box.appendChild(a);
+    });
+    box.appendChild(el("p", "pnone", T_.prNone));
+  }
   function loadPromo() {
-    if (promoView() === "hub") { renderPromo(); return; }
     if (!AUTH.user) { renderPromo(); if (!AUTH.checking && !AUTH.token) openLogin(); return; }
     PR.loading = true; PR.animate = true; renderPromo();
     api("me", { token: AUTH.token }).then(function (r) {
@@ -3761,17 +3775,7 @@ Object.assign(T.th, {
   function renderPromo() {
     var box = $("prBody"); if (!box) return;
     var T_ = T[lang]; box.innerHTML = "";
-    var view = promoView(), pb = $("prBack");
-    pb.href = view === "hub" ? "#home" : "#/promotion"; pb.innerHTML = "&larr; " + (view === "hub" ? T_.backHome.replace(/^\u2190 ?/, "") : T_.prAll);
-    $("prH").textContent = view === "hub" ? T_.prT : T_.prLoyT;
-    if (view === "hub") {
-      PROMOS.forEach(function (x) {
-        var a = el("a", "ptile"); a.href = x.href;
-        var L = el("div", ""); L.appendChild(el("b", "", T_[x.t])); L.appendChild(el("span", "", T_[x.d])); a.appendChild(L);
-        a.appendChild(el("em", "", T_.prOpen + " \u203A")); box.appendChild(a);
-      });
-      box.appendChild(el("p", "pnone", T_.prNone)); return;
-    }
+    var pb = $("prBack"); pb.href = "#promotion"; pb.innerHTML = "&larr; " + T_.prAll; $("prH").textContent = T_.prLoyT;
     if (!AUTH.user) {
       var c0 = el("div", "bkc");
       if (AUTH.checking) c0.appendChild(el("p", "", T_.acLoading));
@@ -4016,7 +4020,9 @@ Object.assign(T.th, {
   /* pages: landing, #/book[?service=KEY], #/account, #/admin */
   var booted = false;
   function route() {
-    var h = location.hash || "", m = h.match(/^#\/book(?:\?service=([\w-]+))?/);
+    var h = location.hash || "";
+    if (/^#\/promotion\/?$/.test(h)) { history.replaceState(null, "", "#promotion"); h = "#promotion"; }   /* old link: the promotion list is a section of the home page */
+    var m = h.match(/^#\/book(?:\?service=([\w-]+))?/);
     var page = m ? "book" : /^#\/account/.test(h) ? "account" : /^#\/admin/.test(h) ? "admin" : /^#\/promotion/.test(h) ? "promo" : /^#\/card\//.test(h) ? "card" : "";
     var land = $("landing"), wasHidden = land.classList.contains("hidden");
     ["book", "account", "admin", "promo", "card"].forEach(function (p) { $(p + "Page").classList.toggle("hidden", p !== page); });
