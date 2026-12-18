@@ -500,7 +500,8 @@
 
           <div class="bkc hidden" id="bkGate">
             <h3 class="gtitle" data-i="gateT">Log in to book online</h3>
-            <p class="gsub" data-i="gateP">Log in to keep your details and your stamp card, or continue as a guest.</p>
+            <p class="gsub" data-i="gateP">Log in to book. Your details and your stamp card are saved to your account.</p>
+            <p class="gsub hidden" id="gateNone" data-i="gateNone">Online booking is not available right now. Please try again later or contact the shop.</p>
             <div id="bkGateG" class="gg"></div>
             <button class="btn ghost wide emailonly" id="gateMail" type="button" data-i="gateMail">CONTINUE WITH EMAIL</button>
             <div class="or" id="gateOr" data-i="gateOr">or</div>
@@ -3001,7 +3002,7 @@ Object.assign(T.en, {
   bkOpt: "(we email your confirmation and reminders)",
   bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
   backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
-  lgOr: "or use an email code", lgNone: "Login is not available right now. You can still book as a guest.", gateT: "Log in to book online", gateP: "Log in to keep your details and your stamp card, or continue as a guest.", gateMail: "CONTINUE WITH EMAIL", gateOr: "or", gateGuest: "CONTINUE AS GUEST", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgOr: "or use an email code", lgNone: "Login is not available right now. You can still book as a guest.", gateT: "Log in to book online", gateP: "Log in to book. Your details and your stamp card are saved to your account.", gateNone: "Online booking is not available right now. Please try again later or contact the shop.", gateMail: "CONTINUE WITH EMAIL", gateOr: "or", gateGuest: "CONTINUE AS GUEST", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
   lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP1g: "Continue with your Google account.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
   lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
   guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
@@ -3029,7 +3030,7 @@ Object.assign(T.th, {
   bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
   bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
   backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
-  lgOr: "หรือรับรหัสทางอีเมล", lgNone: "ตอนนี้ยังล็อกอินไม่ได้ แต่จองแบบแขกได้ตามปกติ", gateT: "ล็อกอินเพื่อจองออนไลน์", gateP: "ล็อกอินเพื่อเก็บข้อมูลและบัตรสะสมของคุณ หรือจะจองแบบแขกก็ได้", gateMail: "ล็อกอินด้วยอีเมล", gateOr: "หรือ", gateGuest: "จองแบบแขก", lgRem: "จำการล็อกอินไว้ในเครื่องนี้", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
+  lgOr: "หรือรับรหัสทางอีเมล", lgNone: "ตอนนี้ยังล็อกอินไม่ได้ แต่จองแบบแขกได้ตามปกติ", gateT: "ล็อกอินเพื่อจองออนไลน์", gateP: "ล็อกอินเพื่อจอง ข้อมูลและบัตรสะสมของคุณจะถูกบันทึกไว้ในบัญชี", gateNone: "ตอนนี้ยังจองออนไลน์ไม่ได้ กรุณาลองใหม่ภายหลังหรือติดต่อร้าน", gateMail: "ล็อกอินด้วยอีเมล", gateOr: "หรือ", gateGuest: "จองแบบแขก", lgRem: "จำการล็อกอินไว้ในเครื่องนี้", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
   lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP1g: "ล็อกอินด้วยบัญชี Google ของคุณ", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
   lgResend: "ส่งรหัสใหม่", lgResendIn: "ส่งรหัสใหม่ได้ใน {s} วินาที", lgSending: "กำลังส่ง...", lgChecking: "กำลังตรวจสอบ...",
   guestBar: "กำลังจองแบบแขก ล็อกอินเพื่อบันทึกข้อมูลและจัดการคิวของคุณ", loginBtn: "ล็อกอิน",
@@ -3292,6 +3293,7 @@ Object.assign(T.th, {
     api("book", payload).then(function (r) {
       if (r.ok) { BK.done = r; AC.data = null; if (AUTH.user) { AUTH.user.name = payload.name; AUTH.user.phone = payload.phone; } showDone(); return; }
       if (r.code === "AUTH") { logout(true); bkErr(T[lang].relogin); return; }
+      if (r.code === "LOGIN") { gateOrForm(true); return; }
       bkErr(r.error);
       if (r.code === "SLOT_TAKEN") {
         BK.time = null; $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
@@ -3453,13 +3455,15 @@ Object.assign(T.th, {
   function gateOrForm(scroll) {
     var gate = $("bkGate"), info = $("bkInfoCard");
     if (!BK.time) { gate.classList.add("hidden"); info.classList.add("hidden"); return; }
-    var need = !AUTH.user && !BK.guest && loginAvailable();
+    var need = !AUTH.user && (!(GG.cfg && GG.guest) || !BK.guest) && loginRequired();
     if (need && !GG.cfg) { /* wait until we know which login methods are on, so the buttons do not jump around */
       gate.classList.add("hidden"); info.classList.add("hidden"); GG.scroll = GG.scroll || scroll; loadLoginCfg(); return;
     }
-    gate.classList.toggle("hidden", !need); info.classList.toggle("hidden", need);
+    var blocked = !AUTH.user && GG.cfg && !GG.guest && !loginAvailable();
+    gate.classList.toggle("hidden", !(need || blocked)); info.classList.toggle("hidden", need || blocked);
+    $("gateNone").classList.toggle("hidden", !blocked); $("bkGateG").style.display = blocked ? "none" : "";
     if (need) drawGoogle();
-    if (scroll) (need ? gate : info).scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) ((need || blocked) ? gate : info).scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("gateMail").onclick = function () { openLogin(); };
   $("gateGuest").onclick = function () { BK.guest = true; gateOrForm(true); };
@@ -3468,7 +3472,7 @@ Object.assign(T.th, {
     var cb = LG.after; LG.after = null; if (cb) cb();
   }
   /* Sign in with Google (only when the owner has set GOOGLE_CLIENT_ID) */
-  var GG = { tried: false, ready: false, cfg: false, id: "", email: false };
+  var GG = { tried: false, ready: false, cfg: false, id: "", email: false, guest: false };
   function drawGoogle() {
     if (!GG.ready || !window.google) return;
     $("lgGWrap").classList.remove("hidden"); $("lgG").innerHTML = ""; $("bkGateG").innerHTML = "";
@@ -3477,10 +3481,12 @@ Object.assign(T.th, {
   }
   /* which login methods the shop has switched on (from the server): Google (GOOGLE_CLIENT_ID) and/or the emailed code (EMAIL_LOGIN=on) */
   function loginAvailable() { return !GG.cfg || !!GG.id || GG.email; }
+  /* login is required to book unless the shop switched guest booking on (Script Property GUEST_BOOKING=on) */
+  function loginRequired() { return !GG.cfg || !GG.guest || loginAvailable(); }
   function applyLoginMode() {
-    var em = GG.cfg && GG.email, none = GG.cfg && !GG.id && !GG.email;
+    var em = GG.cfg && GG.email, none = GG.cfg && !GG.id && !GG.email && GG.guest;
     document.querySelectorAll(".emailonly").forEach(function (n) { n.style.display = em ? "" : "none"; });
-    $("gateOr").style.display = em && GG.id ? "" : "none";
+    $("gateOr").style.display = GG.guest && (GG.id || em) ? "" : "none"; $("gateGuest").style.display = GG.guest ? "" : "none";
     $("lgNone").classList.toggle("hidden", !none);
     $("lgSend").style.display = em ? "" : "none";
     if (none) { document.querySelector("#lgS1 .chk").style.display = "none"; } else { document.querySelector("#lgS1 .chk").style.display = ""; }
@@ -3491,7 +3497,7 @@ Object.assign(T.th, {
     if (GG.tried) return;
     GG.tried = true;
     api("config").then(function (c) {
-      GG.cfg = true; GG.email = !!(c && c.emailLogin); GG.id = (c && c.googleClientId) || "";
+      GG.cfg = true; GG.guest = !!(c && c.guestBooking); GG.email = !!(c && c.emailLogin); GG.id = (c && c.googleClientId) || "";
       var sc0 = GG.scroll; GG.scroll = false; applyLoginMode(); renderLogin(); if (sc0) gateOrForm(true);
       if (!GG.id) return;
       var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
