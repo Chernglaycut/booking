@@ -304,6 +304,11 @@
   .linkbtn { background: none; border: 0; color: var(--gold-2); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; padding: 10px 0 0; display: block; }
   #lgG { display: flex; justify-content: center; min-height: 44px; margin: 4px 0 2px; }
   .or { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .08em; margin: 14px 0 6px; }
+  #bkGate { text-align: center; }
+  #bkGate .gtitle { font-family: var(--serif, Georgia, serif); font-size: 26px; margin: 4px 0 6px; }
+  #bkGate .gsub { color: var(--muted); margin: 0 0 18px; }
+  #bkGate .gg { display: flex; justify-content: center; min-height: 0; margin-bottom: 10px; }
+  #bkGate .btn.wide { margin: 6px 0; }
   .chk { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; font-size: 14px; color: var(--muted); cursor: pointer; }
   .chk input { width: 18px; height: 18px; margin: 0; accent-color: #c9ccd6; }
   .linkbtn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
@@ -465,7 +470,7 @@
     <div class="wrap">
       <a class="back" href="#book" data-i="back">&larr; Back to services</a>
       <div class="title"><h2 data-i="bookT">Book your chair</h2><div class="bar"></div></div>
-      <p class="lead" style="margin-bottom:34px" data-i="bookP">Pick a service, a date and a time. Book as a guest or log in with your email.</p>
+      <p class="lead" style="margin-bottom:34px" data-i="bookP">Pick a service, a date and a time. Book as a guest or log in.</p>
       <div class="bk">
         <div id="bkForm">
           <div class="acctbar" id="bkAcct"></div>
@@ -493,6 +498,14 @@
             <div id="bkTimes"></div>
           </div>
 
+          <div class="bkc hidden" id="bkGate">
+            <h3 class="gtitle" data-i="gateT">Log in to book online</h3>
+            <p class="gsub" data-i="gateP">Log in to keep your details and your stamp card, or continue as a guest.</p>
+            <div id="bkGateG" class="gg"></div>
+            <button class="btn ghost wide emailonly" id="gateMail" type="button" data-i="gateMail">CONTINUE WITH EMAIL</button>
+            <div class="or" id="gateOr" data-i="gateOr">or</div>
+            <button class="btn wide" id="gateGuest" type="button" data-i="gateGuest">CONTINUE AS GUEST</button>
+          </div>
           <div class="bkc hidden" id="bkInfoCard">
             <h3><span class="n">4</span><span data-i="bk4">Your details</span></h3>
             <label for="bkName" data-i="bkName">Name</label>
@@ -576,11 +589,12 @@
     <p class="mp" id="lgP"></p>
     <div id="lgErr" class="err hidden" role="alert"></div>
     <div id="lgS1">
-      <div id="lgGWrap" class="hidden"><div id="lgG"></div><div class="or" data-i="lgOr">or use an email code</div></div>
-      <label for="lgEmail" data-i="bkEmail">Email</label>
-      <input id="lgEmail" type="email" autocomplete="email" maxlength="100">
+      <div id="lgGWrap" class="hidden"><div id="lgG"></div><div class="or emailonly" data-i="lgOr">or use an email code</div></div>
+      <p id="lgNone" class="hidden" data-i="lgNone">Login is not available right now. You can still book as a guest.</p>
+      <label class="emailonly" for="lgEmail" data-i="bkEmail">Email</label>
+      <input class="emailonly" id="lgEmail" type="email" autocomplete="email" maxlength="100">
       <label class="chk" for="lgRem"><input type="checkbox" id="lgRem" checked> <span data-i="lgRem">Keep me logged in on this device</span></label>
-      <button class="btn wide" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
+      <button class="btn wide emailonly" id="lgSend" type="button" data-i="lgSend">SEND CODE</button>
     </div>
     <div id="lgS2" class="hidden">
       <label for="lgCode" data-i="lgCode">6-digit code</label>
@@ -2935,7 +2949,7 @@ var SHOP = {
     { q: { en: "How do I book?", th: "จองคิวอย่างไร?" },
       a: { en: "Go to the Book section on this page, choose a service, a date and a time, then enter your name, phone number and email. It takes under a minute.", th: "ไปที่ส่วน Book ในหน้านี้ เลือกบริการ วัน และเวลา แล้วกรอกชื่อ เบอร์โทร และอีเมล ใช้เวลาไม่ถึงนาที" } },
     { q: { en: "Do I need an account?", th: "ต้องสมัครสมาชิกไหม?" },
-      a: { en: "No. You can book as a guest with your name, phone number and email. If you log in with your email (we send you a 6-digit code, no password needed) you can see and cancel your bookings, and your details are filled in next time.", th: "ไม่จำเป็น จองแบบแขกได้ด้วยชื่อ เบอร์โทร และอีเมล ถ้าล็อกอินด้วยอีเมล (เราส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน) จะดูและยกเลิกคิวได้ และครั้งหน้าไม่ต้องกรอกข้อมูลซ้ำ" } },
+      a: { en: "No. You can book as a guest with your name, phone number and email. If you log in with Google you can see and cancel your bookings, and your details are filled in next time.", th: "ไม่จำเป็น จองแบบแขกได้ด้วยชื่อ เบอร์โทร และอีเมล ถ้าล็อกอินด้วย Google จะดูและยกเลิกคิวได้ และครั้งหน้าไม่ต้องกรอกข้อมูลซ้ำ" } },
     { q: { en: "How far ahead can I book?", th: "จองล่วงหน้าได้นานแค่ไหน?" },
       a: { en: "Up to 30 days ahead.", th: "จองล่วงหน้าได้ไม่เกิน 30 วัน" } },
     { q: { en: "Can I choose my barber?", th: "เลือกช่างได้ไหม?" },
@@ -2943,7 +2957,7 @@ var SHOP = {
     { q: { en: "Is there a deposit?", th: "มีมัดจำไหม?" },
       a: { en: "Yes, a deposit of 50% of the service price (for example 300 THB for a 600 THB haircut). It is forfeited if you cancel less than 24 hours before your appointment or do not show up.", th: "มีครับ มัดจำ 50% ของราคาบริการ (เช่น ตัดผม 600 บาท มัดจำ 300 บาท) หากยกเลิกน้อยกว่า 24 ชั่วโมงก่อนคิว หรือไม่มาตามนัด จะถูกยึดมัดจำ" } },
     { q: { en: "How do I cancel?", th: "ยกเลิกคิวอย่างไร?" },
-      a: { en: "Log in with your email and open My account, or use \"Need to cancel?\" in the Book section with your booking code and phone number. Free cancellation is available up to 24 hours before your appointment.", th: "ล็อกอินด้วยอีเมลแล้วเปิดหน้า My account หรือใช้ \"ต้องการยกเลิก?\" ในส่วน Book โดยกรอกรหัสการจองและเบอร์โทร ยกเลิกได้ฟรีจนถึง 24 ชั่วโมงก่อนคิว" } },
+      a: { en: "Log in and open My account, or use \"Need to cancel?\" in the Book section with your booking code and phone number. Free cancellation is available up to 24 hours before your appointment.", th: "ล็อกอินแล้วเปิดหน้า My account หรือใช้ \"ต้องการยกเลิก?\" ในส่วน Book โดยกรอกรหัสการจองและเบอร์โทร ยกเลิกได้ฟรีจนถึง 24 ชั่วโมงก่อนคิว" } },
     { q: { en: "Will I get a reminder?", th: "มีแจ้งเตือนก่อนถึงคิวไหม?" },
       a: { en: "Yes. We email you a confirmation right after you book, and a reminder 3 hours before your appointment.", th: "มีครับ เราส่งอีเมลยืนยันทันทีหลังจอง และเตือนล่วงหน้า 3 ชั่วโมงก่อนคิว (อีเมลเตือนเป็นภาษาอังกฤษ)" } }
   ]
@@ -2957,7 +2971,7 @@ var T = {
         servicesT: "Book", selectService: "SELECT A SERVICE", bookThis: "BOOK THIS SERVICE", selected: "Selected", deposit: "Deposit", priceNote: "Prices in Thai baht.",
         locationT: "Location", address: "Address", hours: "Opening hours", phone: "Phone", openMap: "OPEN IN GOOGLE MAPS", mapSoon: "Map coming soon",
         reviewsT: "Reviews", noReviews: "Reviews from our customers will appear here.", seeReviews: "SEE REVIEWS ON GOOGLE",
-        faqT: "FAQ", bookT: "Book your chair", bookP: "Pick a service, a date and a time. Book as a guest or log in with your email.",
+        faqT: "FAQ", bookT: "Book your chair", bookP: "Pick a service, a date and a time. Book as a guest or log in.",
         back: "\u2190 Back to services", bkLegend: "Crossed-out days are fully booked.", bk1: "Choose a service", bk2: "Pick a date", bk3: "Pick a time", bk4: "Your details",
         bkName: "Name", bkPhone: "Phone number", bkEmail: "Email", bkOpt: "(optional, for confirmation and reminders)", bkConfirm: "CONFIRM BOOKING", bkBusy: "BOOKING...",
         bkNotice: "Deposit {amt} THB ({pct}%). Free cancellation until {h} hours before your appointment. If you cancel later or do not show up, the deposit is forfeited.",
@@ -2972,7 +2986,7 @@ var T = {
         servicesT: "จองคิว", selectService: "เลือกบริการ", bookThis: "จองบริการนี้", selected: "ที่เลือก", deposit: "มัดจำ", priceNote: "ราคาเป็นเงินบาท",
         locationT: "สถานที่", address: "ที่อยู่", hours: "เวลาเปิด-ปิด", phone: "โทรศัพท์", openMap: "เปิดใน GOOGLE MAPS", mapSoon: "แผนที่เร็ว ๆ นี้",
         reviewsT: "รีวิว", noReviews: "รีวิวจากลูกค้าจะแสดงที่นี่", seeReviews: "ดูรีวิวบน GOOGLE",
-        faqT: "คำถามที่พบบ่อย", bookT: "จองคิวของคุณ", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอินด้วยอีเมล",
+        faqT: "คำถามที่พบบ่อย", bookT: "จองคิวของคุณ", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอิน",
         back: "\u2190 กลับไปเลือกบริการ", bkLegend: "วันที่ขีดฆ่าคือคิวเต็ม", bk1: "เลือกบริการ", bk2: "เลือกวัน", bk3: "เลือกเวลา", bk4: "ข้อมูลของคุณ",
         bkName: "ชื่อ", bkPhone: "เบอร์โทรศัพท์", bkEmail: "อีเมล", bkOpt: "(ไม่บังคับ ใช้รับการยืนยันและการแจ้งเตือน)", bkConfirm: "ยืนยันการจอง", bkBusy: "กำลังจอง...",
         bkNotice: "มัดจำ {amt} บาท ({pct}%) ยกเลิกได้ฟรีจนถึง {h} ชั่วโมงก่อนคิว หากยกเลิกหลังจากนั้นหรือไม่มาตามนัด จะถูกยึดมัดจำ",
@@ -2983,16 +2997,16 @@ var T = {
 };
 
 Object.assign(T.en, {
-  nLogin: "LOG IN", bookP: "Pick a service, a date and a time. Book as a guest or log in with your email.",
+  nLogin: "LOG IN", bookP: "Pick a service, a date and a time. Book as a guest or log in.",
   bkOpt: "(we email your confirmation and reminders)",
   bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
   backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
-  lgOr: "or use an email code", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
-  lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
+  lgOr: "or use an email code", lgNone: "Login is not available right now. You can still book as a guest.", gateT: "Log in to book online", gateP: "Log in to keep your details and your stamp card, or continue as a guest.", gateMail: "CONTINUE WITH EMAIL", gateOr: "or", gateGuest: "CONTINUE AS GUEST", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP1g: "Continue with your Google account.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
   lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
   guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
   inBar: "Logged in as {e}", myBookings: "My bookings", logout: "Log out", relogin: "Your login expired. Please log in again.",
-  acLoginP: "Log in with your email to see and manage your bookings.", acLoading: "Loading...",
+  acLoginP: "Log in to see and manage your bookings.", acLoading: "Loading...",
   acProfile: "Your details", acName: "Name", acPhone: "Phone number", acSave: "SAVE", acSaved: "Saved.",
   acUpcoming: "Upcoming bookings", acPast: "Past bookings", acNone: "No upcoming bookings.", acNonePast: "No past bookings yet.",
   acCancel: "CANCEL", acSure: "TAP AGAIN TO CANCEL", acLocked: "Free cancellation has closed. Please contact the shop.", acLoyalty: "Loyalty card: coming soon.",
@@ -3004,35 +3018,35 @@ Object.assign(T.en, {
   adClosed: "Closed.", adClash: "Closed. {n} existing booking(s) in that time were NOT cancelled. Cancel them above if needed.", adOpened: "Reopened.",
   adCancelled: "Booking cancelled. The customer was emailed.", deposit2: "Deposit",
   stCompleted: "Completed", stampsLbl: "Card",
-  nPromo: "Promotion", prT: "Promotion", prLead: "Your stamp card. Every finished cut gets a cross. 5th cut: 40% OFF. 10th cut: 60% OFF.", prLogin: "Log in with your email to see your stamp card.", prCard: "Card {c}", prStamps: "{n} of {t} boxes ticked", prNext: "Your next cut: {p}% OFF", prShow: "Show this card to your barber.", prTap: "Tap the card to play the animation again.", acCard: "VIEW MY STAMP CARD",
+  nPromo: "Promotion", prT: "Promotion", prLead: "Your stamp card. Every finished cut gets a cross. 5th cut: 40% OFF. 10th cut: 60% OFF.", prLogin: "Log in to see your stamp card.", prCard: "Card {c}", prStamps: "{n} of {t} boxes ticked", prNext: "Your next cut: {p}% OFF", prShow: "Show this card to your barber.", prTap: "Tap the card to play the animation again.", acCard: "VIEW MY STAMP CARD",
     cdT: "Customer card", cdBack: "\u2190 Shop admin", cdFind: "Find a customer", cdFindP: "Search by email, name or phone", cdOpen: "OPEN CARD", cdBtn: "CARD",
   cdTick: "TICK BOX {n}", cdTickOff: "TICK BOX {n} - {p}% OFF", cdFull: "The card is full.", cdNew: "START A NEW CARD", cdHint: "Tap any box to tick it, or tap a ticked box to take the tick off.",
   cdGive: "{name}: give {p}% OFF today! (box {n} of {t})", cdTicked: "Box {n} ticked.", cdUnticked: "Box {n} removed.", cdNewDone: "A new card was started.", cdNoHit: "No customer found.",
   cdLoginP: "Log in as shop staff to open this card.", prQr: "Show this QR code to your barber after your cut.", cdWho: "Card {c} \u00B7 {n} of {t} boxes"
 });
 Object.assign(T.th, {
-  nLogin: "ล็อกอิน", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอินด้วยอีเมล",
+  nLogin: "ล็อกอิน", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอิน",
   bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
   bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
   backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
-  lgOr: "หรือรับรหัสทางอีเมล", lgRem: "จำการล็อกอินไว้ในเครื่องนี้", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
-  lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
+  lgOr: "หรือรับรหัสทางอีเมล", lgNone: "ตอนนี้ยังล็อกอินไม่ได้ แต่จองแบบแขกได้ตามปกติ", gateT: "ล็อกอินเพื่อจองออนไลน์", gateP: "ล็อกอินเพื่อเก็บข้อมูลและบัตรสะสมของคุณ หรือจะจองแบบแขกก็ได้", gateMail: "ล็อกอินด้วยอีเมล", gateOr: "หรือ", gateGuest: "จองแบบแขก", lgRem: "จำการล็อกอินไว้ในเครื่องนี้", lgT: "ล็อกอิน", lgSend: "ส่งรหัส", lgCode: "รหัส 6 หลัก", lgGo: "ล็อกอิน", lgBack: "ใช้อีเมลอื่น",
+  lgP1: "กรอกอีเมลของคุณ เราจะส่งรหัส 6 หลักให้ ไม่ต้องตั้งรหัสผ่าน", lgP1g: "ล็อกอินด้วยบัญชี Google ของคุณ", lgP2: "ส่งรหัสไปที่ {e} แล้ว ใช้ได้ 10 นาที ถ้าไม่เจอให้ดูในโฟลเดอร์สแปม",
   lgResend: "ส่งรหัสใหม่", lgResendIn: "ส่งรหัสใหม่ได้ใน {s} วินาที", lgSending: "กำลังส่ง...", lgChecking: "กำลังตรวจสอบ...",
   guestBar: "กำลังจองแบบแขก ล็อกอินเพื่อบันทึกข้อมูลและจัดการคิวของคุณ", loginBtn: "ล็อกอิน",
   inBar: "ล็อกอินเป็น {e}", myBookings: "คิวของฉัน", logout: "ออกจากระบบ", relogin: "การล็อกอินหมดอายุ กรุณาล็อกอินอีกครั้ง",
-  acLoginP: "ล็อกอินด้วยอีเมลเพื่อดูและจัดการคิวของคุณ", acLoading: "กำลังโหลด...",
+  acLoginP: "ล็อกอินเพื่อดูและจัดการคิวของคุณ", acLoading: "กำลังโหลด...",
   acProfile: "ข้อมูลของคุณ", acName: "ชื่อ", acPhone: "เบอร์โทรศัพท์", acSave: "บันทึก", acSaved: "บันทึกแล้ว",
   acUpcoming: "คิวที่กำลังจะมาถึง", acPast: "คิวที่ผ่านมา", acNone: "ยังไม่มีคิวที่จะมาถึง", acNonePast: "ยังไม่มีประวัติ",
   acCancel: "ยกเลิก", acSure: "กดอีกครั้งเพื่อยกเลิก", acLocked: "หมดเวลายกเลิกฟรีแล้ว กรุณาติดต่อร้าน", acLoyalty: "บัตรสะสมแต้ม: เร็ว ๆ นี้",
   acAdmin: "เปิดหน้าแอดมิน", stConfirmed: "ยืนยันแล้ว", stCancelled: "ยกเลิกแล้ว", stShop: "ร้านยกเลิก",
-  adNot: "บัญชีนี้ไม่ใช่แอดมินร้าน กรุณาล็อกอินด้วยอีเมลของเจ้าของร้าน", adNext: "วันถัดไป", adBookings: "รายการจอง", adNoBookings: "วันนี้ไม่มีคิว",
+  adNot: "บัญชีนี้ไม่ใช่แอดมินร้าน กรุณาล็อกอินด้วยบัญชีของเจ้าของร้าน", adNext: "วันถัดไป", adBookings: "รายการจอง", adNoBookings: "วันนี้ไม่มีคิว",
   adClosures: "ช่วงที่ปิด", adNoClosures: "วันนี้ไม่มีการปิดคิว", adReopen: "เปิดคืน", adCloseT: "ปิดคิวบางช่วงหรือช่างบางคน",
   adFrom: "ตั้งแต่", adTo: "ถึง", adOpenTime: "เวลาเปิด", adCloseTime: "เวลาปิด", adBarbers: "ใครหยุด", adAll: "ช่างทุกคน (ร้านปิด)", adOneOff: "ช่างหยุด {n} คน",
   adNote: "หมายเหตุ (ไม่บังคับ)", adCloseGo: "ปิดคิว", adToday: "วันนี้", adWhole: "ปล่อยตั้งแต่/ถึงว่างไว้เพื่อปิดทั้งวัน",
   adClosed: "ปิดคิวแล้ว", adClash: "ปิดคิวแล้ว แต่มี {n} คิวในช่วงนั้นที่ยังไม่ถูกยกเลิก ยกเลิกด้านบนได้ถ้าต้องการ", adOpened: "เปิดคืนแล้ว",
   adCancelled: "ยกเลิกคิวแล้ว และส่งอีเมลแจ้งลูกค้าแล้ว", deposit2: "มัดจำ",
   stCompleted: "ตัดเสร็จแล้ว", stampsLbl: "บัตร",
-  nPromo: "โปรโมชั่น", prT: "โปรโมชั่น", prLead: "บัตรสะสมของคุณ ตัดเสร็จทุกครั้งจะได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prLogin: "ล็อกอินด้วยอีเมลเพื่อดูบัตรสะสมของคุณ", prCard: "บัตรใบที่ {c}", prStamps: "ประทับแล้ว {n} จาก {t} ช่อง", prNext: "ครั้งหน้าลด {p}%", prShow: "แสดงบัตรนี้กับช่างได้เลย", prTap: "แตะที่บัตรเพื่อดูแอนิเมชันอีกครั้ง", acCard: "ดูบัตรสะสมของฉัน",
+  nPromo: "โปรโมชั่น", prT: "โปรโมชั่น", prLead: "บัตรสะสมของคุณ ตัดเสร็จทุกครั้งจะได้กากบาท 1 ช่อง ครั้งที่ 5 ลด 40% ครั้งที่ 10 ลด 60%", prLogin: "ล็อกอินเพื่อดูบัตรสะสมของคุณ", prCard: "บัตรใบที่ {c}", prStamps: "ประทับแล้ว {n} จาก {t} ช่อง", prNext: "ครั้งหน้าลด {p}%", prShow: "แสดงบัตรนี้กับช่างได้เลย", prTap: "แตะที่บัตรเพื่อดูแอนิเมชันอีกครั้ง", acCard: "ดูบัตรสะสมของฉัน",
     cdT: "บัตรลูกค้า", cdBack: "\u2190 หน้าแอดมินร้าน", cdFind: "ค้นหาลูกค้า", cdFindP: "ค้นหาด้วยอีเมล ชื่อ หรือเบอร์โทร", cdOpen: "เปิดบัตร", cdBtn: "บัตร",
   cdTick: "ติ๊กช่อง {n}", cdTickOff: "ติ๊กช่อง {n} - ลด {p}%", cdFull: "บัตรเต็มแล้ว", cdNew: "เริ่มบัตรใบใหม่", cdHint: "แตะช่องไหนก็ได้เพื่อติ๊ก หรือแตะช่องที่ติ๊กแล้วเพื่อเอาออก",
   cdGive: "{name}: ลดราคา {p}% วันนี้! (ช่องที่ {n} จาก {t})", cdTicked: "ติ๊กช่อง {n} แล้ว", cdUnticked: "เอาช่อง {n} ออกแล้ว", cdNewDone: "เริ่มบัตรใบใหม่แล้ว", cdNoHit: "ไม่พบลูกค้า",
@@ -3143,7 +3157,7 @@ Object.assign(T.th, {
   }
 
   /* ---------- booking on this page ---------- */
-  var BK = { days: {}, months: [], ym: null, date: null, time: null, slots: null, busy: false, started: false, done: null };
+  var BK = { days: {}, months: [], ym: null, date: null, time: null, slots: null, busy: false, started: false, done: null, guest: false };
   var PHONE_RE = /^\+?[0-9][0-9\s\-]{7,14}$/, EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var CANCEL_H = SHOP.cancelHours || 24, DEP_PCT = SHOP.depositPercent || 50;
 
@@ -3166,7 +3180,7 @@ Object.assign(T.th, {
   function setSel(i) {
     if (i === sel) return;
     sel = i; BK.date = null; BK.time = null; BK.slots = null;
-    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden");
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
     bkErr("");
     renderSvc(); renderBk();
     if (BK.started) loadDays();
@@ -3224,7 +3238,7 @@ Object.assign(T.th, {
   function pickDate(ds) {
     bkErr("");
     BK.date = ds; BK.time = null; BK.slots = null;
-    $("bkInfoCard").classList.add("hidden");
+    $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
     $("bkTimeCard").classList.remove("hidden");
     renderCal(); renderTimes(); updateSum();
     var box = $("bkTimes"); box.innerHTML = ""; box.appendChild(el("div", "spin", T[lang].loading));
@@ -3253,8 +3267,7 @@ Object.assign(T.th, {
   function pickTime(t) {
     bkErr(""); BK.time = t;
     renderTimes(); updateSum();
-    $("bkInfoCard").classList.remove("hidden");
-    $("bkInfoCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    gateOrForm(true);
   }
 
   function validBk() {
@@ -3281,7 +3294,7 @@ Object.assign(T.th, {
       if (r.code === "AUTH") { logout(true); bkErr(T[lang].relogin); return; }
       bkErr(r.error);
       if (r.code === "SLOT_TAKEN") {
-        BK.time = null; $("bkInfoCard").classList.add("hidden");
+        BK.time = null; $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
         return loadDays().then(function () { return pickDate(BK.date); });
       }
     }).catch(function () { bkErr(T[lang].bkNet); }).then(function () {
@@ -3319,9 +3332,10 @@ Object.assign(T.th, {
   }
   function resetBk(quiet) {
     BK.done = null; BK.date = null; BK.time = null; BK.slots = null;
+    BK.guest = false;
     ["bkName", "bkPhone", "bkEmail"].forEach(function (k) { $(k).value = ""; });
     renderAuth();
-    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden");
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
     $("bkDone").classList.add("hidden"); $("bkForm").classList.remove("hidden");
     bkErr(""); loadDays(); updateSum();
     if (!quiet) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3376,15 +3390,15 @@ Object.assign(T.th, {
   function renderAuth() {
     var u = AUTH.user, T_ = T[lang];
     $("acctBtn").textContent = u ? shortMail(u.email) : T_.nLogin;
-    var bar = $("bkAcct"); bar.innerHTML = "";
+    $("acctBtn").style.display = u ? "" : "none"; /* no LOG IN button in the menu: login is offered when booking and on the Promotion page */
+    var bar = $("bkAcct"); bar.innerHTML = ""; bar.style.display = u ? "" : "none";
     if (u) {
       bar.appendChild(el("span", "", fill(T_.inBar, { e: u.email })));
       var w = el("span"); var a = el("a", "linkbtn", T_.myBookings); a.href = "#/account"; w.appendChild(a);
       var lo = el("button", "linkbtn", T_.logout); lo.type = "button"; lo.onclick = function () { logout(); }; w.appendChild(lo); bar.appendChild(w);
     } else {
-      bar.appendChild(el("span", "", T_.guestBar));
-      var bt = el("button", "btn", T_.loginBtn); bt.type = "button"; bt.onclick = function () { openLogin(); }; bar.appendChild(bt);
     }
+    if (u && !$("bkGate").classList.contains("hidden")) gateOrForm(true);
     $("bkEmailRow").classList.toggle("hidden", !!u);
     $("cancelBox").classList.toggle("hidden", !!u);
     if (u) { if (!$("bkName").value) $("bkName").value = u.name || ""; if (!$("bkPhone").value) $("bkPhone").value = u.phone || ""; }
@@ -3406,7 +3420,7 @@ Object.assign(T.th, {
   function lgErr(m) { var e = $("lgErr"); if (!m) { e.classList.add("hidden"); return; } e.textContent = m; e.classList.remove("hidden"); }
   function renderLogin() {
     var T_ = T[lang];
-    $("lgP").textContent = LG.step === 1 ? T_.lgP1 : fill(T_.lgP2, { e: LG.email });
+    $("lgP").textContent = LG.step === 1 ? (GG.cfg && !GG.email ? T_.lgP1g : T_.lgP1) : fill(T_.lgP2, { e: LG.email });
     $("lgS1").classList.toggle("hidden", LG.step !== 1); $("lgS2").classList.toggle("hidden", LG.step !== 2);
     $("lgSend").textContent = LG.busy ? T_.lgSending : T_.lgSend;
     $("lgGo").textContent = LG.busy ? T_.lgChecking : T_.lgGo;
@@ -3435,29 +3449,58 @@ Object.assign(T.th, {
       else lgErr(r.error);
     }).catch(function () { lgErr(T[lang].bkNet); }).then(function () { LG.busy = false; renderLogin(); });
   }
+  /* After a time is picked: log in or continue as a guest first, then the details form */
+  function gateOrForm(scroll) {
+    var gate = $("bkGate"), info = $("bkInfoCard");
+    if (!BK.time) { gate.classList.add("hidden"); info.classList.add("hidden"); return; }
+    var need = !AUTH.user && !BK.guest && loginAvailable();
+    if (need && !GG.cfg) { /* wait until we know which login methods are on, so the buttons do not jump around */
+      gate.classList.add("hidden"); info.classList.add("hidden"); GG.scroll = GG.scroll || scroll; loadLoginCfg(); return;
+    }
+    gate.classList.toggle("hidden", !need); info.classList.toggle("hidden", need);
+    if (need) drawGoogle();
+    if (scroll) (need ? gate : info).scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("gateMail").onclick = function () { openLogin(); };
+  $("gateGuest").onclick = function () { BK.guest = true; gateOrForm(true); };
   function loginDone(r) {
     AUTH.keep = LG.keep !== false; AUTH.token = r.token; AUTH.user = r.user; saveAuth(); closeLogin(); renderAuth(); refreshPage();
     var cb = LG.after; LG.after = null; if (cb) cb();
   }
   /* Sign in with Google (only when the owner has set GOOGLE_CLIENT_ID) */
-  var GG = { tried: false, ready: false };
+  var GG = { tried: false, ready: false, cfg: false, id: "", email: false };
   function drawGoogle() {
     if (!GG.ready || !window.google) return;
-    $("lgGWrap").classList.remove("hidden"); $("lgG").innerHTML = "";
+    $("lgGWrap").classList.remove("hidden"); $("lgG").innerHTML = ""; $("bkGateG").innerHTML = "";
     google.accounts.id.renderButton($("lgG"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", width: 280 });
+    google.accounts.id.renderButton($("bkGateG"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", width: 280 });
   }
-  function initGoogle() {
-    if (GG.tried) { drawGoogle(); return; }
+  /* which login methods the shop has switched on (from the server): Google (GOOGLE_CLIENT_ID) and/or the emailed code (EMAIL_LOGIN=on) */
+  function loginAvailable() { return !GG.cfg || !!GG.id || GG.email; }
+  function applyLoginMode() {
+    var em = GG.cfg && GG.email, none = GG.cfg && !GG.id && !GG.email;
+    document.querySelectorAll(".emailonly").forEach(function (n) { n.style.display = em ? "" : "none"; });
+    $("gateOr").style.display = em && GG.id ? "" : "none";
+    $("lgNone").classList.toggle("hidden", !none);
+    $("lgSend").style.display = em ? "" : "none";
+    if (none) { document.querySelector("#lgS1 .chk").style.display = "none"; } else { document.querySelector("#lgS1 .chk").style.display = ""; }
+    gateOrForm(false);
+  }
+  function initGoogle() { loadLoginCfg(); applyLoginMode(); drawGoogle(); }
+  function loadLoginCfg() {
+    if (GG.tried) return;
     GG.tried = true;
     api("config").then(function (c) {
-      if (!c || !c.googleClientId) return;
+      GG.cfg = true; GG.email = !!(c && c.emailLogin); GG.id = (c && c.googleClientId) || "";
+      var sc0 = GG.scroll; GG.scroll = false; applyLoginMode(); renderLogin(); if (sc0) gateOrForm(true);
+      if (!GG.id) return;
       var sc = document.createElement("script"); sc.src = "https://accounts.google.com/gsi/client"; sc.async = true;
       sc.onload = function () {
-        google.accounts.id.initialize({ client_id: c.googleClientId, callback: onGoogle, ux_mode: "popup" });
+        google.accounts.id.initialize({ client_id: GG.id, callback: onGoogle, ux_mode: "popup" });
         GG.ready = true; drawGoogle();
       };
       document.head.appendChild(sc);
-    }).catch(function () { });
+    }).catch(function () { GG.tried = false; });
   }
   function onGoogle(resp) {
     if (LG.busy || !resp || !resp.credential) return;
