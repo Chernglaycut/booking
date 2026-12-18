@@ -3500,7 +3500,10 @@ Object.assign(T.th, {
   }
 
   var LG = { step: 1, email: "", after: null, busy: false, cool: 0, timer: null, keep: true };
-  function lgErr(m) { var e = $("lgErr"); if (!m) { e.classList.add("hidden"); return; } e.textContent = m; e.classList.remove("hidden"); }
+  function lgErr(m) {
+    var e = $("lgErr"); if (!m) { e.classList.add("hidden"); bkErr(""); return; } e.textContent = m; e.classList.remove("hidden");
+    if (!$("bkGate").classList.contains("hidden")) { bkErr(m); window.scrollTo({ top: 0, behavior: "smooth" }); }   /* the login box is not on screen when logging in from the booking page */
+  }
   function renderLogin() {
     var T_ = T[lang];
     $("lgP").textContent = LG.step === 1 ? (GG.cfg && !GG.email ? T_.lgP1g : T_.lgP1) : fill(T_.lgP2, { e: LG.email });
