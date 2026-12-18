@@ -374,6 +374,62 @@
   .notice.promo { border: 2px solid var(--gold); background: #1b1b1d; color: #fff; font-size: 20px; line-height: 1.4; padding: 18px 20px; text-align: center; }
   .bact { display: flex; gap: 8px; flex-wrap: wrap; }
 </style>
+<style id="cc-flow">
+#bookPage .bk { max-width: 1060px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+#bookPage .bk #bkDone { grid-column: 1 / -1; max-width: 560px; width: 100%; margin: 0 auto; }
+#bookPage #bkForm.hidden ~ #bkSide { display: none; }
+#bookPage .bkc { border-radius: 16px; background: #161617; border-color: #2a2a2d; padding: 26px; }
+#bkSvc { margin: 0 0 22px; border-radius: 10px; font-weight: 600; padding: 13px 14px; }
+.calwrap { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 1fr); gap: 34px; }
+.calhead { display: flex; justify-content: space-between; align-items: center; margin: 4px 4px 18px; font-size: 18px; }
+.calnav { display: flex; gap: 6px; }
+.calhead .navb { background: none; border: 0; color: #d6d6d9; font-size: 28px; line-height: 1; cursor: pointer; padding: 2px 10px; }
+.calhead .navb:disabled { color: #4a4a4f; cursor: default; }
+#bookPage .dow { color: #8b8b90; font-size: 14px; margin-bottom: 8px; }
+#bookPage .grid { gap: 6px 4px; }
+#bookPage .day { background: transparent; color: #fff; border-radius: 10px; font-size: 16px; font-weight: 600; box-shadow: none; max-height: 52px; }
+#bookPage .day:hover:not(:disabled) { background: #2a2a2d; }
+#bookPage .day.off, #bookPage .day.full { color: #6b6b70; font-weight: 400; text-decoration: none; }
+#bookPage .day.today { background: #2b2b2e; }
+#bookPage .day.sel { background: #f2f2f3; color: #111; }
+#bookPage .legend { display: none; }
+.timehead { font-weight: 600; font-size: 14px; margin: 8px 0 14px; }
+#bookPage .chips { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+#bookPage .chip { border: 1px solid #3a3a3d; border-radius: 6px; padding: 16px 0; font-size: 16px; }
+#bookPage .chip:hover { border-color: #8b8b90; }
+#bookPage .chip.sel { background: #f2f2f3; border-color: #f2f2f3; color: #111; }
+.bkbackrow { display: none; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; margin: 0 0 14px; }
+#bkBackBtn { background: none; border: 0; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; padding: 0 6px 4px 0; }
+#bkForm.step2 .bkbackrow { display: flex; }
+#bkForm.step2 #bkPick, #bkForm.step2 .cancelbox { display: none; }
+#bookPage #bkGate { padding: 46px 28px 42px; text-align: center; }
+#bkGate .gtitle { font-family: "Jost", sans-serif; font-size: 28px; font-weight: 600; margin: 0 0 24px; display: block; }
+.circs { display: flex; gap: 14px; justify-content: center; }
+.circ { position: relative; width: 60px; height: 60px; border-radius: 50%; border: 1px solid #3a3a3d; background: transparent; display: grid; place-items: center; overflow: hidden; cursor: pointer; padding: 0; color: #fff; }
+.circ:hover { border-color: #8b8b90; }
+.circ svg { width: 26px; height: 26px; }
+.circ .gover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform: scale(1.5); }
+#gateNone:not(.hidden) ~ .circs { display: none; }
+.or.ln { display: flex; align-items: center; gap: 14px; max-width: 320px; margin: 26px auto 20px; color: #8b8b90; }
+.or.ln::before, .or.ln::after { content: ""; flex: 1; height: 1px; background: #34343a; }
+#bkGate .btn.pill { border-radius: 999px; background: #f2f2f3; color: #111; max-width: 360px; margin: 0 auto; display: block; border: 0; }
+#bkGate .btn.pill:hover { background: #fff; }
+.side { display: grid; gap: 16px; }
+.shopc img { height: 46px; width: auto; max-width: 180px; display: block; margin-bottom: 14px; }
+.shopc b { display: block; font-size: 17px; margin-bottom: 4px; }
+.shopc span { color: #8b8b90; font-size: 14px; }
+.sumc h4 { font-size: 20px; letter-spacing: 0; text-transform: none; color: #fff; margin: 0 0 14px; }
+.sumrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 0; border-top: 1px solid #2c2c2f; font-size: 15px; }
+.sumrow.first { border-top: 0; padding-top: 0; }
+.sumrow.dim { color: #a5a5aa; }
+.sumrow.total { font-size: 17px; font-weight: 700; }
+.sumrow b { white-space: nowrap; }
+.pen { background: none; border: 0; color: #cfcfd2; cursor: pointer; font-size: 16px; padding: 0 2px; }
+@media (max-width: 880px) { #bookPage .bk { grid-template-columns: 1fr; } .calwrap { grid-template-columns: 1fr; gap: 18px; } #bookPage .bkc { padding: 20px; } }
+#bookPage .day.sel, #bookPage .day.sel:hover:not(:disabled) { background: #f2f2f3; color: #111; }
+#bkGate .gtitle { text-transform: none; letter-spacing: 0; }
+#bookPage .cancelbox { border-radius: 12px; }
+</style>
 </head>
 <body>
 
@@ -470,42 +526,39 @@
     <div class="wrap">
       <a class="back" href="#book" data-i="back">&larr; Back to services</a>
       <div class="title"><h2 data-i="bookT">Book your chair</h2><div class="bar"></div></div>
-      <p class="lead" style="margin-bottom:34px" data-i="bookP">Pick a service, a date and a time. Book as a guest or log in.</p>
+      <p class="lead" style="margin-bottom:34px" data-i="bookP">Pick a service, a date and a time.</p>
       <div class="bk">
         <div id="bkForm">
           <div class="acctbar" id="bkAcct"></div>
           <div id="bkErr" class="err hidden" role="alert"></div>
 
-          <div class="bkc">
-            <h3><span class="n">1</span><span data-i="bk1">Choose a service</span></h3>
+          <div id="bkBack" class="bkbackrow"><button type="button" id="bkBackBtn" aria-label="Back">&#8249;</button><b data-i="bkYourDet">Your details</b></div>
+          <div class="bkc" id="bkPick">
             <select id="bkSvc" aria-label="Service"></select>
-          </div>
-
-          <div class="bkc">
-            <h3><span class="n">2</span><span data-i="bk2">Pick a date</span></h3>
-            <div class="calhead">
-              <button class="navb" id="calPrev" type="button" aria-label="Previous month">&#8249;</button>
-              <b id="calTitle"></b>
-              <button class="navb" id="calNext" type="button" aria-label="Next month">&#8250;</button>
+            <div class="calwrap">
+              <div class="calcol">
+                <div class="calhead">
+                  <b id="calTitle"></b>
+                  <span class="calnav"><button class="navb" id="calPrev" type="button" aria-label="Previous month">&#8249;</button><button class="navb" id="calNext" type="button" aria-label="Next month">&#8250;</button></span>
+                </div>
+                <div class="dow" id="dow"></div>
+                <div class="grid" id="calGrid"></div>
+              </div>
+              <div class="timecol hidden" id="bkTimeCard">
+                <div class="timehead" id="bkTimeHead"></div>
+                <div id="bkTimes"></div>
+              </div>
             </div>
-            <div class="dow" id="dow"></div>
-            <div class="grid" id="calGrid"></div>
-            <div class="legend" data-i="bkLegend">Crossed-out days are fully booked.</div>
           </div>
-
-          <div class="bkc hidden" id="bkTimeCard">
-            <h3><span class="n">3</span><span data-i="bk3">Pick a time</span></h3>
-            <div id="bkTimes"></div>
-          </div>
-
           <div class="bkc hidden" id="bkGate">
-            <h3 class="gtitle" data-i="gateT">Log in to book online</h3>
-            <p class="gsub" data-i="gateP">Log in to book. Your details and your stamp card are saved to your account.</p>
+            <h3 class="gtitle" data-i="gateT">Login to book online</h3>
             <p class="gsub hidden" id="gateNone" data-i="gateNone">Online booking is not available right now. Please try again later or contact the shop.</p>
-            <div id="bkGateG" class="gg"></div>
-            <button class="btn ghost wide emailonly" id="gateMail" type="button" data-i="gateMail">CONTINUE WITH EMAIL</button>
-            <div class="or" id="gateOr" data-i="gateOr">or</div>
-            <button class="btn wide" id="gateGuest" type="button" data-i="gateGuest">CONTINUE AS GUEST</button>
+            <div class="circs">
+              <div class="circ" id="gcirc"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/></svg><div id="bkGateG" class="gover"></div></div>
+              <button class="circ emailonly" id="gateMail" type="button" aria-label="Continue with email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg></button>
+            </div>
+            <div class="or ln" id="gateOr" data-i="gateOr">or</div>
+            <button class="btn wide pill" id="gateGuest" type="button" data-i="gateGuest">CONTINUE AS GUEST</button>
           </div>
           <div class="bkc hidden" id="bkInfoCard">
             <h3><span class="n">4</span><span data-i="bk4">Your details</span></h3>
@@ -537,6 +590,10 @@
           </details>
         </div>
 
+        <aside class="side" id="bkSide">
+          <div class="bkc shopc"><img id="sideLogo" alt=""><div><b>CHERNGLAY CUT BARBERSHOP</b><span data-i="sideLoc">Cherngtalay, Phuket</span></div></div>
+          <div class="bkc sumc"><h4 data-i="sumT">Summary</h4><div id="sumBody"></div></div>
+        </aside>
         <div class="bkc done hidden" id="bkDone"></div>
       </div>
     </div>
@@ -2972,7 +3029,7 @@ var T = {
         servicesT: "Book", selectService: "SELECT A SERVICE", bookThis: "BOOK THIS SERVICE", selected: "Selected", deposit: "Deposit", priceNote: "Prices in Thai baht.",
         locationT: "Location", address: "Address", hours: "Opening hours", phone: "Phone", openMap: "OPEN IN GOOGLE MAPS", mapSoon: "Map coming soon",
         reviewsT: "Reviews", noReviews: "Reviews from our customers will appear here.", seeReviews: "SEE REVIEWS ON GOOGLE",
-        faqT: "FAQ", bookT: "Book your chair", bookP: "Pick a service, a date and a time. Book as a guest or log in.",
+        faqT: "FAQ", bookT: "Book your chair", bookP: "Pick a service, a date and a time.",
         back: "\u2190 Back to services", bkLegend: "Crossed-out days are fully booked.", bk1: "Choose a service", bk2: "Pick a date", bk3: "Pick a time", bk4: "Your details",
         bkName: "Name", bkPhone: "Phone number", bkEmail: "Email", bkOpt: "(optional, for confirmation and reminders)", bkConfirm: "CONFIRM BOOKING", bkBusy: "BOOKING...",
         bkNotice: "Deposit {amt} THB ({pct}%). Free cancellation until {h} hours before your appointment. If you cancel later or do not show up, the deposit is forfeited.",
@@ -2987,7 +3044,7 @@ var T = {
         servicesT: "จองคิว", selectService: "เลือกบริการ", bookThis: "จองบริการนี้", selected: "ที่เลือก", deposit: "มัดจำ", priceNote: "ราคาเป็นเงินบาท",
         locationT: "สถานที่", address: "ที่อยู่", hours: "เวลาเปิด-ปิด", phone: "โทรศัพท์", openMap: "เปิดใน GOOGLE MAPS", mapSoon: "แผนที่เร็ว ๆ นี้",
         reviewsT: "รีวิว", noReviews: "รีวิวจากลูกค้าจะแสดงที่นี่", seeReviews: "ดูรีวิวบน GOOGLE",
-        faqT: "คำถามที่พบบ่อย", bookT: "จองคิวของคุณ", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอิน",
+        faqT: "คำถามที่พบบ่อย", bookT: "จองคิวของคุณ", bookP: "เลือกบริการ วัน และเวลา",
         back: "\u2190 กลับไปเลือกบริการ", bkLegend: "วันที่ขีดฆ่าคือคิวเต็ม", bk1: "เลือกบริการ", bk2: "เลือกวัน", bk3: "เลือกเวลา", bk4: "ข้อมูลของคุณ",
         bkName: "ชื่อ", bkPhone: "เบอร์โทรศัพท์", bkEmail: "อีเมล", bkOpt: "(ไม่บังคับ ใช้รับการยืนยันและการแจ้งเตือน)", bkConfirm: "ยืนยันการจอง", bkBusy: "กำลังจอง...",
         bkNotice: "มัดจำ {amt} บาท ({pct}%) ยกเลิกได้ฟรีจนถึง {h} ชั่วโมงก่อนคิว หากยกเลิกหลังจากนั้นหรือไม่มาตามนัด จะถูกยึดมัดจำ",
@@ -2998,11 +3055,11 @@ var T = {
 };
 
 Object.assign(T.en, {
-  nLogin: "LOG IN", bookP: "Pick a service, a date and a time. Book as a guest or log in.",
+  nLogin: "LOG IN", sumT: "Summary", sumDep: "Deposit", sumTotal: "Total", sideLoc: "Cherngtalay, Phuket", bkYourDet: "Your details", editTime: "Change date or time", bookP: "Pick a service, a date and a time.",
   bkOpt: "(we email your confirmation and reminders)",
   bkEmailSent: "A confirmation was sent to {e}.", bkNoEmail: "",
   backHome: "\u2190 Back to home", acT: "My account", adT: "Shop admin",
-  lgOr: "or use an email code", lgNone: "Login is not available right now. You can still book as a guest.", gateT: "Log in to book online", gateP: "Log in to book. Your details and your stamp card are saved to your account.", gateNone: "Online booking is not available right now. Please try again later or contact the shop.", gateMail: "CONTINUE WITH EMAIL", gateOr: "or", gateGuest: "CONTINUE AS GUEST", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
+  lgOr: "or use an email code", lgNone: "Login is not available right now. You can still book as a guest.", gateT: "Login to book online", gateP: "Log in to book. Your details and your stamp card are saved to your account.", gateNone: "Online booking is not available right now. Please try again later or contact the shop.", gateMail: "CONTINUE WITH EMAIL", gateOr: "or", gateGuest: "CONTINUE AS GUEST", lgRem: "Keep me logged in on this device", lgT: "Log in", lgSend: "SEND CODE", lgCode: "6-digit code", lgGo: "LOG IN", lgBack: "Use a different email",
   lgP1: "Enter your email. We will send you a 6-digit code. No password needed.", lgP1g: "Continue with your Google account.", lgP2: "We sent a code to {e}. It works for 10 minutes. Check your spam folder if you do not see it.",
   lgResend: "Send a new code", lgResendIn: "Send a new code in {s}s", lgSending: "SENDING...", lgChecking: "CHECKING...",
   guestBar: "Booking as a guest. Log in to save your details and manage your bookings.", loginBtn: "LOG IN",
@@ -3026,7 +3083,7 @@ Object.assign(T.en, {
   cdLoginP: "Log in as shop staff to open this card.", prQr: "Show this QR code to your barber after your cut.", cdWho: "Card {c} \u00B7 {n} of {t} boxes"
 });
 Object.assign(T.th, {
-  nLogin: "ล็อกอิน", bookP: "เลือกบริการ วัน และเวลา จองแบบแขกได้เลย หรือล็อกอิน",
+  nLogin: "ล็อกอิน", sumT: "สรุปการจอง", sumDep: "มัดจำ", sumTotal: "ราคารวม", sideLoc: "เชิงทะเล ภูเก็ต", bkYourDet: "ข้อมูลของคุณ", editTime: "เปลี่ยนวันหรือเวลา", bookP: "เลือกบริการ วัน และเวลา",
   bkOpt: "(เราส่งอีเมลยืนยันและแจ้งเตือนให้)",
   bkEmailSent: "ส่งการยืนยันไปที่ {e} แล้ว", bkNoEmail: "",
   backHome: "\u2190 กลับหน้าแรก", acT: "บัญชีของฉัน", adT: "หน้าแอดมินร้าน",
@@ -3181,7 +3238,7 @@ Object.assign(T.th, {
   function setSel(i) {
     if (i === sel) return;
     sel = i; BK.date = null; BK.time = null; BK.slots = null;
-    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden"); $("bkForm").classList.remove("step2");
     bkErr("");
     renderSvc(); renderBk();
     if (BK.started) loadDays();
@@ -3196,7 +3253,7 @@ Object.assign(T.th, {
     $("bkNotice").textContent = fill(T[lang].bkNotice, { amt: fmt(dep(svcNow())), pct: DEP_PCT, h: CANCEL_H });
     $("bkCancelP").textContent = fill(T[lang].bkCancelP, { h: CANCEL_H });
     var dw = $("dow"); dw.innerHTML = "";
-    for (var i = 0; i < 7; i++) dw.appendChild(el("span", "", new Date(2023, 0, 1 + i).toLocaleDateString(loc(), { weekday: "short" })));
+    for (var i = 0; i < 7; i++) dw.appendChild(el("span", "", new Date(2023, 0, 1 + i).toLocaleDateString(loc(), { weekday: "narrow" })));
     $("bkGo").textContent = BK.busy ? T[lang].bkBusy : T[lang].bkConfirm;
     renderCal(); renderTimes(); updateSum();
   }
@@ -3239,7 +3296,7 @@ Object.assign(T.th, {
   function pickDate(ds) {
     bkErr("");
     BK.date = ds; BK.time = null; BK.slots = null;
-    $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
+    $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden"); $("bkForm").classList.remove("step2");
     $("bkTimeCard").classList.remove("hidden");
     renderCal(); renderTimes(); updateSum();
     var box = $("bkTimes"); box.innerHTML = ""; box.appendChild(el("div", "spin", T[lang].loading));
@@ -3253,6 +3310,7 @@ Object.assign(T.th, {
 
   function renderTimes() {
     var box = $("bkTimes");
+    var th = $("bkTimeHead"); if (th) th.textContent = BK.date ? new Date(BK.date + "T12:00:00").toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }) : "";
     if (BK.slots === null) return;
     box.innerHTML = "";
     if (!BK.slots.length) { box.appendChild(el("p", "", T[lang].bkNoTimes)); return; }
@@ -3282,7 +3340,30 @@ Object.assign(T.th, {
       s.appendChild(document.createTextNode("  " + fmt(svcNow().price) + " THB"));
     }
     $("bkGo").disabled = !validBk() || BK.busy;
+    sideSum();
   }
+  function backToPick() {
+    BK.time = null; $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden"); $("bkForm").classList.remove("step2");
+    renderTimes(); updateSum(); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function sideSum() {
+    var b = $("sumBody"); if (!b) return; b.innerHTML = "";
+    var sv = svcNow(), t = T[lang];
+    function row(l, r, cls) {
+      var d = el("div", "sumrow" + (cls ? " " + cls : "")), L = el("div", "", ""); L.appendChild(el("span", "", l));
+      d.appendChild(L); if (r) d.appendChild(el("b", "", r)); b.appendChild(d); return d;
+    }
+    row(pick(sv), "\u0e3f" + fmt(sv.price), "first");
+    if (BK.date && BK.time) {
+      var when = new Date(BK.date + "T12:00:00").toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " " + BK.time;
+      var pen = el("button", "pen", "\u270e"); pen.type = "button"; pen.title = t.editTime; pen.setAttribute("aria-label", t.editTime); pen.onclick = backToPick;
+      var d = row(when, "", "when"); d.appendChild(pen);
+    }
+    row(t.sumDep + " (" + DEP_PCT + "%)", "\u0e3f" + fmt(dep(sv)), "dim");
+    row(t.sumTotal, "\u0e3f" + fmt(sv.price), "total");
+  }
+  var sl = document.getElementById("sideLogo"), bi = document.querySelector(".brand img"); if (sl && bi) sl.src = bi.src;
+  $("bkBackBtn").onclick = backToPick;
 
   function submitBk() {
     if (!validBk() || BK.busy) return;
@@ -3296,7 +3377,7 @@ Object.assign(T.th, {
       if (r.code === "LOGIN") { gateOrForm(true); return; }
       bkErr(r.error);
       if (r.code === "SLOT_TAKEN") {
-        BK.time = null; $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
+        BK.time = null; $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden"); $("bkForm").classList.remove("step2");
         return loadDays().then(function () { return pickDate(BK.date); });
       }
     }).catch(function () { bkErr(T[lang].bkNet); }).then(function () {
@@ -3337,7 +3418,7 @@ Object.assign(T.th, {
     BK.guest = false;
     ["bkName", "bkPhone", "bkEmail"].forEach(function (k) { $(k).value = ""; });
     renderAuth();
-    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden");
+    $("bkTimeCard").classList.add("hidden"); $("bkInfoCard").classList.add("hidden"); $("bkGate").classList.add("hidden"); $("bkForm").classList.remove("step2");
     $("bkDone").classList.add("hidden"); $("bkForm").classList.remove("hidden");
     bkErr(""); loadDays(); updateSum();
     if (!quiet) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3454,6 +3535,7 @@ Object.assign(T.th, {
   /* After a time is picked: log in or continue as a guest first, then the details form */
   function gateOrForm(scroll) {
     var gate = $("bkGate"), info = $("bkInfoCard");
+    $("bkForm").classList.toggle("step2", !!BK.time);
     if (!BK.time) { gate.classList.add("hidden"); info.classList.add("hidden"); return; }
     var need = !AUTH.user && (!(GG.cfg && GG.guest) || !BK.guest) && loginRequired();
     if (need && !GG.cfg) { /* wait until we know which login methods are on, so the buttons do not jump around */
@@ -3477,7 +3559,7 @@ Object.assign(T.th, {
     if (!GG.ready || !window.google) return;
     $("lgGWrap").classList.remove("hidden"); $("lgG").innerHTML = ""; $("bkGateG").innerHTML = "";
     google.accounts.id.renderButton($("lgG"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", width: 280 });
-    google.accounts.id.renderButton($("bkGateG"), { theme: "filled_black", size: "large", shape: "rectangular", text: "continue_with", width: 280 });
+    google.accounts.id.renderButton($("bkGateG"), { theme: "filled_black", size: "large", type: "icon", shape: "circle" });
   }
   /* which login methods the shop has switched on (from the server): Google (GOOGLE_CLIENT_ID) and/or the emailed code (EMAIL_LOGIN=on) */
   function loginAvailable() { return !GG.cfg || !!GG.id || GG.email; }
